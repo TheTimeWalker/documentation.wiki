@@ -6,7 +6,4 @@ Entities stored in a globally accessable object called `entities`.
 More documentation on this will follow.
 
 ## Currenly supported entity type(s):
-- light
-- blind
-- media player
-- remote
+["blind", "light", "media_player", "remote"]
