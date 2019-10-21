@@ -7,7 +7,9 @@ Code can be manually installed using athom-cli if desired, code can be found htt
 
 ## Supported entities
 
-- light
+- "blind"
+- "light"
+- "media_player"
 
 ## Configuration
 
