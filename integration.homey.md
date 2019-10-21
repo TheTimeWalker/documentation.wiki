@@ -16,35 +16,45 @@ Code can be manually installed using athom-cli if desired, code can be found htt
 Edit the `config.json` file on YIO and include the homey "IPaddress:8936" like:
 
 ```
-"integration": [{
-    "data": {
-        "ip": "10.0.0.5:8936"
-    },
-    "friendly_name": "Homey",
-    "id": 1,
-    "obj": null,
-    "plugin": "homey",
-    "type": "homey"
+  "integrations": {
+    "homey": {
+      "data": [
+        {
+          "data": {
+            "ip": "10.2.1.8:8936"
+          },
+          "friendly_name": "Homey Huiskamer",
+          "id": "homey1"
+        },
+        {
+          "data": {
+            "ip": "10.2.1.34:8936"
+          },
+          "friendly_name": "Homey Pro",
+          "id": "homey2"
+        }
+      ],
+      "mdns": "_yio2homeyapi._tcp"
     }
-],
+  }
 ```
 
 Edit the `config.json` file on YIO and include the devices you want to controll like:
 
 ```
-{
-    "area": "Livingroom",
-    "attributes": {
-        "brightness": 0,
-        "state": "off"
-    },
-    "entity_id": "4491b6b2-8425-487a-0921-d4d9d69da098",
-    "favorite": false,
-    "friendly_name": "TV Light",
-    "integration": "homey",
-    "supported_features": ["BRIGHTNESS", "COLORTEMP", "COLOR"],
-    "type": "light"
-}
+"light": [
+      {
+        "area": "Huiskamer",
+        "entity_id": "9831cb7a-b2ef-4d37-a729-f7768b93a1a5",
+        "friendly_name": "TV LEDStrip",
+        "integration": "homey1",
+        "supported_features": [
+          "BRIGHTNESS",
+          "COLORTEMP",
+          "COLOR"
+        ]
+      }
+  ]
 ```
 
 While starting the app using "athom app run" the app start's printing all compatible devices in the yio format for easy adding.
