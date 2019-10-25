@@ -10,6 +10,7 @@ FAQ
 
 ### Integrations
 
+* [Domoticz](integration.domoticz)
 * [Home Assistant](integration.HomeAssistant)
 * [Homey](integration.homey)
 * [openHAB](integration.openhab)
