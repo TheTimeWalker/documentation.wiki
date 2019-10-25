@@ -1,3 +1,13 @@
+Home automation software ([website](https://www.athom.com/en/homey/)) for which an integration has been written. This enables certain devices exposed by Homey to be controllable by the YIO remote.
+
+The currently supported devices are:
+- [x] Blinds
+- [ ] Heating
+- [x] Lights
+- [ ] Media players
+- [ ] PVR / TV
+
+Example config.json file for Homey Integration will be available later.
 
 ## How to install
 
