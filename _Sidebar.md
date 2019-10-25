@@ -10,12 +10,12 @@ FAQ
 
 ### Integrations
 
-* [Domoticz](integration.domoticz)
-* [Home Assistant](integration.HomeAssistant)
-* [Homey](integration.homey)
-* [openHAB](integration.openhab)
-* [IR](integration.ir)
-* [API](yio-api)
+* [Domoticz](Domoticz-integration)
+* [Home Assistant](HomeAssistant-integration)
+* [Homey](Homey-integration)
+* [openHAB](OpenHAB-integration)
+* [IR](IR-integration)
+* [API](YIO-API)
 
 ### Hardware
 
