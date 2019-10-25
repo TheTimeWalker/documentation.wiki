@@ -11,7 +11,7 @@ FAQ
 ### Integrations
 
 * [Domoticz](Domoticz-integration)
-* [Home Assistant](HomeAssistant-integration)
+* [Home Assistant](Home-Assistant-integration)
 * [Homey](Homey-integration)
 * [openHAB](OpenHAB-integration)
 * [IR](IR-integration)
