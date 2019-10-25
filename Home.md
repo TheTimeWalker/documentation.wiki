@@ -16,7 +16,7 @@ Our **documentation repository** is split into sections as visible below:
  - [Dock Software](https://github.com/YIO-Remote/documentation#dock-software)
  - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
  - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
-   * Domoticz
+   * [Domoticz](https://github.com/YIO-Remote/documentation/wiki/integration.Domoticz)
    * [Home Assistant](https://github.com/YIO-Remote/documentation/wiki/integration.HomeAssistant)
    * [Homey](https://github.com/YIO-Remote/documentation/wiki/integration.homey)
    * [openHAB](https://github.com/YIO-Remote/documentation/wiki/integration.openhab)
