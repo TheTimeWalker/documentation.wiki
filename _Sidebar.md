@@ -14,8 +14,8 @@ FAQ
 * [Home Assistant](Home-Assistant-integration)
 * [Homey](Homey-integration)
 * [openHAB](OpenHAB-integration)
-* [IR](IR-integration)
-* [API](YIO-API)
+* [Built-in IR](IR-integration)
+* [Built-in API](YIO-API)
 
 ### Hardware
 
