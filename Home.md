@@ -16,10 +16,10 @@ Our **documentation repository** is split into sections as visible below:
  - [Dock Software](https://github.com/YIO-Remote/documentation#dock-software)
  - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
  - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
-   * [Domoticz](https://github.com/YIO-Remote/documentation/wiki/integration.Domoticz)
-   * [Home Assistant](https://github.com/YIO-Remote/documentation/wiki/integration.HomeAssistant)
-   * [Homey](https://github.com/YIO-Remote/documentation/wiki/integration.homey)
-   * [openHAB](https://github.com/YIO-Remote/documentation/wiki/integration.openhab)
+   * [Domoticz](#domoticz)
+   * [Home Assistant](#home-assistant)
+   * [Homey](#homey)
+   * [openHAB](#openhab)
 - [Operating System](https://github.com/YIO-Remote/documentation#operating-system)
 - [Remote Software](https://github.com/YIO-Remote/documentation#remote-software)
 - [Web Configuration](https://github.com/YIO-Remote/documentation#web-configuration)
@@ -56,7 +56,9 @@ The Hardware currently consists of the following two main parts:
 ## Integrations
 In general the YIO Remote can be used with all SmartHome backend systems, currently maintained integrations are listed here, if you would like to be added with your integration, feel free to contact us.
 
-### Domoticz **(under initial development)**
+### Domoticz
+> **(under initial development)**
+
 Home automation software ([website](https://www.domoticz.com)) for which an integration has been written. This enables certain devices exposed by Domoticz to be controllable by the YIO remote.
 
 The currently supported devices are:
@@ -68,7 +70,7 @@ The currently supported devices are:
 
 Example config.json file for Homey Integration will be available later.
 
-### Home Assistant **(under development)**
+### Home Assistant
 Original SmartHome Backend software ([website](https://www.home-assistant.io/)) for which an integration has been written. This enables certain devices exposed by Home Assistant to be controllable by the YIO remote.
 
 The currently supported devices are:
@@ -80,7 +82,9 @@ The currently supported devices are:
 
 Example config.json file for Home Assistant Integration will be available later.
 
-### Homey **(under development)**
+### Homey
+> **(under development)**
+
 Home automation software ([website](https://www.athom.com/en/homey/)) for which an integration has been written. This enables certain devices exposed by Homey to be controllable by the YIO remote.
 
 The currently supported devices are:
@@ -92,7 +96,9 @@ The currently supported devices are:
 
 Example config.json file for Homey Integration will be available later.
 
-### OpenHAB **(under initial development)**
+### OpenHAB
+> **(under initial development)**
+
 Home automation software ([website](https://www.openhab.org/)) for which an integration has been written. This enables certain devices exposed by OpenHAB to be controllable by the YIO remote.
 
 The currently supported devices are:
