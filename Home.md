@@ -26,11 +26,6 @@ Our **documentation repository** is split into sections as visible below:
 - [Remote Software](https://github.com/YIO-Remote/documentation#remote-software)
 - [Web Configuration](https://github.com/YIO-Remote/documentation#web-configuration)
 
-Additional helpful documentation can be found for
-- [YIO API](https://github.com/YIO-Remote/documentation/blob/master/yio-api.md)
-- [Homey Integration](https://github.com/YIO-Remote/documentation/blob/master/integration.homey.md)
-- [IR Integration](https://github.com/YIO-Remote/documentation/blob/master/integration.ir.md)
-
 ## Dock Software
 In the Dock Software repository you can find the latest build of the YIO Dock Software.  
 Later you will find Information how to upload the Software to your YIO Dock here.
