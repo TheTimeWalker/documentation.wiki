@@ -16,10 +16,10 @@ Our **documentation repository** is split into sections as visible below:
  - [Dock Software](https://github.com/YIO-Remote/documentation#dock-software)
  - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
  - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
-   * [Domoticz](#domoticz)
-   * [Home Assistant](#home-assistant)
-   * [Homey](#homey)
-   * [openHAB](#openhab)
+   * [Domoticz](Domoticz-integration)
+   * [Home Assistant](Home-Assistant-integration)
+   * [Homey](Homey-integration)
+   * [openHAB](OpenHAB-integration)
 - [Operating System](https://github.com/YIO-Remote/documentation#operating-system)
 - [Remote Software](https://github.com/YIO-Remote/documentation#remote-software)
 - [Web Configuration](https://github.com/YIO-Remote/documentation#web-configuration)
@@ -54,68 +54,7 @@ The Hardware currently consists of the following two main parts:
   * **proximity sensor** (detects proximity and switches on the display)
   
 ## Integrations
-In general the YIO Remote can be used with all SmartHome backend systems, currently maintained integrations are listed here, if you would like to be added with your integration, feel free to contact us.
-
-### Domoticz
-> **(under initial development)**
-
-Home automation software ([website](https://www.domoticz.com)) for which an integration has been written. This enables certain devices exposed by Domoticz to be controllable by the YIO remote.
-
-The currently supported devices are:
-- [ ] Blinds
-- [ ] Heating
-- [ ] Lights
-- [ ] ~~Media players~~ (not supported by Domoticz)
-- [ ] ~~PVR / TV~~ (not supported by Domoticz)
-
-Example config.json file for Homey Integration will be available later.
-
-### Home Assistant
-Original SmartHome Backend software ([website](https://www.home-assistant.io/)) for which an integration has been written. This enables certain devices exposed by Home Assistant to be controllable by the YIO remote.
-
-The currently supported devices are:
-- [x] Blinds
-- [ ] Heating
-- [x] Lights
-- [x] Media players
-- [ ] PVR / TV
-
-Example config.json file for Home Assistant Integration will be available later.
-
-### Homey
-> **(under development)**
-
-Home automation software ([website](https://www.athom.com/en/homey/)) for which an integration has been written. This enables certain devices exposed by Homey to be controllable by the YIO remote.
-
-The currently supported devices are:
-- [x] Blinds
-- [ ] Heating
-- [x] Lights
-- [ ] Media players
-- [ ] PVR / TV
-
-Example config.json file for Homey Integration will be available later.
-
-### OpenHAB
-> **(under initial development)**
-
-Home automation software ([website](https://www.openhab.org/)) for which an integration has been written. This enables certain devices exposed by OpenHAB to be controllable by the YIO remote.
-
-The currently supported devices are:
-- [ ] Blinds
-- [ ] Heating
-- [ ] Lights
-- [ ] Media players
-- [ ] PVR / TV
-
-Example config.json file for openHAB Integration will be available later.
-
-### Infrared (IR)
-IR Integration supporting IR code blasting via the YIO dock.  
-The currently supported devices are:
-- [x] Remotes
-
-Example config.json file for IR Integration will be available later.
+In general the YIO Remote can be used with all SmartHome backend systems, currently maintained integrations are listed here, if you would like to be added with your integration, feel free to contact us. All integrations can be found in the right bar under "Integrations".
 
 ## Operating System
 We choose to use Buildroot to create YIO's underlaying Operating System.  
