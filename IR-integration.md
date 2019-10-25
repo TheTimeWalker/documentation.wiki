@@ -1,7 +1,7 @@
 IR control integration. This integration loads up the saved IR codes and sends IR blasting commands to the dock from a `remote` interface.
 
-## Works with the following entity type(s):
-- remote
+The currently supported devices are:
+- [x] Remotes
 
 ## Configuration example in config.json
       {
