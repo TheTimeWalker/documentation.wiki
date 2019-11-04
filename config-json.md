@@ -4,28 +4,15 @@
 The config.json file is used by the YIO software to determine the integrations, the look and use of YIO.  
 In this file all data is stored from YIO, so if you like to make a backup of your data, you only need to save this File.  
 The following things can be defined in YIOs config file:
-- [Areas](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#areas-section)  
 - [Entities](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#entities-section)  
 - [Integrations](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#integration-section)  
 - [Settings](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#settings-section)  
 - [UI_Config](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#ui_config-section)
 - [Remote](https://github.com/YIO-Remote/documentation/blob/master/config-json.md#remote-section)
 
-## Areas Section
-At the Area Section you define what areas you would like to have available at YIOs GUI. YIO is not limiting you to define areas.  
-
-Following Code will be used to determine an Area:
-```
-"areas": [
-        {"area": "Living Room"},
-        {"area": "Garden"}
-    ],
-```
-
 ## Entities Section
 At the Entity Section you define what devices will be available at the YIO GUI. YIO is not limiting you to define areas.  
 
-**area Tag:** needs to match a previously defined area (case Senitive)  
 **friendly_name Tag:** is user defined and will be used for display the name of the entity at the YIO UI.  
 **integration Tag:** determine the integration to what the interaction with a device gets forwarded (homeassistant, homey)  
 
@@ -34,9 +21,7 @@ Following Code will be used to determine an Entity:
 "entities": {
         "light": [
             {
-                "area": "Living Room",
                 "entity_id": "light.livingroom",
-                "favorite": false,
                 "friendly_name": "Main Lamp",
                 "integration": "homeassistant",
                 "supported_features": [
@@ -46,7 +31,6 @@ Following Code will be used to determine an Entity:
             ,
         "blind": [
             {
-                "area": "Living Room",
                 "entity_id": "cover.living_room_blinds_level",
                 "friendly_name": "Living room blinds",
                 "integration": "homeassistant",
@@ -59,12 +43,7 @@ Following Code will be used to determine an Entity:
             },
          "media_player": [
             {
-                "area": "Living Room",
-                "attributes": {
-                    "state": "off"
-                },
                 "entity_id": "media_player.livingroom",
-                "favorite": false,
                 "friendly_name": "Living Room Sonos",
                 "integration": "homeassistant",
                 "supported_features": [
