@@ -3,10 +3,4 @@ IR control integration. This integration loads up the saved IR codes and sends I
 The currently supported devices are:
 - [x] Remotes
 
-## Configuration example in config.json
-      {
-            "friendly_name": "IR",
-            "id": 2,
-            "plugin": "ir",
-            "type": "ir"
-      }
+The IR integration is default and automatically gets configured.
