@@ -7,3 +7,5 @@ More documentation on this will follow.
 
 ## Currenly supported entity type(s):
 ["blind", "light", "media_player", "remote"]
+
+Supported entity types are represented in the `entities.h` file in the `QStringList m_supported_entities` variable.
