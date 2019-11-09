@@ -13,7 +13,7 @@ You can find more Information about (or contribute to) YIO in this documentation
 - [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
 
 Our **documentation repository** is split into sections as visible below:
- - [Dock Software](https://github.com/YIO-Remote/documentation#dock-software)
+ - [Dock Software](https://github.com/YIO-Remote/documentation/wiki/dock)
  - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
  - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
    * [Domoticz](Domoticz-integration)
