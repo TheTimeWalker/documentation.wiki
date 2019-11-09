@@ -18,6 +18,7 @@ FAQ
 
 ### API
 * [API: YIO Remote](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Remote)
+* [API: YIO Dock](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Dock)
 
 ### Hardware
 
