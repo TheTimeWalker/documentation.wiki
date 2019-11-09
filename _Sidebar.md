@@ -17,7 +17,7 @@ FAQ
 * [Built-in IR](IR-integration)
 
 ### API
-* [API: YIO Remote](API:-YIO-Remote)
+* [API: YIO Remote](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Remote)
 
 ### Hardware
 
