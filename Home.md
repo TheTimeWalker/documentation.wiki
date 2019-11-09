@@ -15,6 +15,7 @@ You can find more Information about (or contribute to) YIO in this documentation
 Our **documentation repository** is split into sections as visible below:
  - [Dock Software](https://github.com/YIO-Remote/documentation/wiki/dock)
  - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
+   * [Dock](https://github.com/YIO-Remote/documentation/wiki/Hardware:-dock)
  - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
    * [Domoticz](Domoticz-integration)
    * [Home Assistant](Home-Assistant-integration)
