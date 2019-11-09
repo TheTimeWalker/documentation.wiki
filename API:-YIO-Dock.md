@@ -94,3 +94,17 @@ Reset dock configuration do default and reboot:
         "type":"dock",
         "command":"reset"
       }
+
+Inform the dock that the remote battery is low and needs charging (for LED indication)
+
+      {
+        "type":"dock",
+        "command":"remote_lowbattery"
+      }
+
+Inform the dock that the remote battery is charged.
+
+      {
+        "type":"dock",
+        "command":"remote_charged"
+      }
