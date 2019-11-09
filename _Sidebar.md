@@ -15,7 +15,9 @@ FAQ
 * [Homey](Homey-integration)
 * [openHAB](OpenHAB-integration)
 * [Built-in IR](IR-integration)
-* [Built-in API](YIO-API)
+
+### API
+* [API: YIO Remote](API:-YIO-Remote)
 
 ### Hardware
 
