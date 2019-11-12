@@ -22,6 +22,7 @@ Our **documentation repository** is split into sections as visible below:
    * [Home Assistant](Home-Assistant-integration)
    * [Homey](Homey-integration)
    * [openHAB](OpenHAB-integration)
+   * [Roon](Roon-integration)
    * [Infrared](IR-integration)
    * [YIO API](YIO-API)
 - [Operating System](https://github.com/YIO-Remote/documentation#operating-system)
