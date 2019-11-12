@@ -14,6 +14,7 @@ FAQ
 * [Home Assistant](Home-Assistant-integration)
 * [Homey](Homey-integration)
 * [openHAB](OpenHAB-integration)
+* [Roon](Roon-integration)
 * [Built-in IR](IR-integration)
 
 ### API
