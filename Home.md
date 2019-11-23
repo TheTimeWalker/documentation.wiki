@@ -49,9 +49,6 @@ Markings behind Integrations are used to show the following:
 **(main)** - Integration used by YIO Team developers to enhance the support YIO provides. These are most likely ahead of other integrations when it comes to support of new entities.  
 **(mandatory)** - Integration that is required to be available to make a great user experience.  
 
-Integrations marked with (main) are used by YIO Team Developers to enhance the Support YIO provides and are most likely ahead of other intefrations when it comes to support of different entities.  
-Integrations marked with (mandatory) 
-
 ## Section Overview
 
 #### Configuration
