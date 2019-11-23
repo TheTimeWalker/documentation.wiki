@@ -10,8 +10,8 @@ Initial Setup
 
 ## Hardware
 
-[Remote](hardware-remote)  
 [Dock](hardware-dock)  
+[Remote](hardware-remote)  
 
 ## Integrations
 
@@ -28,13 +28,12 @@ Initial Setup
 [API](API)  
 Architecture  
 Build Environment  
+Coding Style  
 [Configuration File](developer-config-json)
 [Entity Types](entity-types)  
-[Configuration](yio-configuration)  
-Coding Style  
 Pull Requests  
 
-# More about YIO
+# YIO Links
 
 [YIO Homepage](https://yio-remote.com)  
 [YIO Discord Channel](http://chat.yio-remote.com)  

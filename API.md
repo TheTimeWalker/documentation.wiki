@@ -1,6 +1,6 @@
 YIO is providing several API Services. To find out more about the different APIs follow the documentation beneth.    
 
-[YIO Config API](API#yio-config-api)
+[YIO Config API](API#yio-config-api)  
 [YIO Dock API](API#yio-remote-api)  
 [YIO Remote API](API#yio-remote-api)  
 
