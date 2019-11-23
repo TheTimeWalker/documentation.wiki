@@ -4,7 +4,8 @@
 [FAQ](FAQ)  
 
 ## Configuration
-  
+
+Assembly Guide  
 Initial Setup  
 [Web Interface](configuration-webInterface)  
 
@@ -12,6 +13,7 @@ Initial Setup
 
 [Dock](hardware-dock)  
 [Remote](hardware-remote)  
+Supported IR Extenders  
 
 ## Integrations
 
