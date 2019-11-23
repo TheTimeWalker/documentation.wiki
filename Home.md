@@ -1,8 +1,7 @@
 # YIO (Your Input/Output) Touchscreen remote
 
-## About YIO
 YIO is made by a smarthome enthusiast, it allows the user to directly interact with a smarthome hub system and extend its usage to the feel and response of a remote.  
-You can find more Information about (or contribute to) YIO in this documentation repository or via the following links:
+You can find more Information about (or contribute to) YIO in this documentation wiki or via the following links:
 
 - [YIO Homepage](https://yio-remote.com)  
 - [YIO Discord Channel](http://chat.yio-remote.com)  
@@ -32,26 +31,6 @@ Our **documentation repository** is split into sections as visible below:
 ## Dock Software
 In the Dock Software repository you can find the latest build of the YIO Dock Software.  
 Later you will find Information how to upload the Software to your YIO Dock here.
-
-## Hardware
-The Hardware currently consists of the following two main parts:
-
-- **The YIO Dock** charges the remote quickly and functions as an IR receiver and blaster.
-  * **USB-C connector** (works with all chargers that adhering the USB-C Standard)
-  * **IR-Receiver** (located at the top, let you learn IR codes)
-  * **4 IR LEDs** (can emit RAW & Pronto HEX IR codes)
-  * **headphone jack** (IR Extender can be connected in parallel to this Port)
-
-- **YIO Remote** the [HID](https://en.wikipedia.org/wiki/Human_interface_device) to interact with your SmartHome backend
-  * based on a **Raspberry Pi Zero W** (used as mainboard and prived connections via Wi-Fi and Bluetooth)
-  * **13 customizable physical buttons** (2 different functions at each button can be assigned)
-  * **3.5" high resolution capacitive touchsreen** (480x800px resolution)
-  * **ambient light sensor** (detects you light scenario and dims / brightens the display)
-  * **battery monitoring** (charge, health & voltage)
-  * **custom designed housing** (CNC milled, sandblasted and anodized)
-  * **gesture sensor** (detects you and switches on the display)
-  * **haptic feedback motor** (gives vibrating feedback)
-  * **proximity sensor** (detects proximity and switches on the display)
   
 ## Integrations
 In general the YIO Remote can be used with all SmartHome backend systems, currently maintained integrations are listed here, if you would like to be added with your integration, feel free to contact us. All integrations can be found in the right bar under "Integrations".

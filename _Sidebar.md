@@ -1,7 +1,9 @@
-[Home](Home)
+### YIO Wiki Menu
+
+[Home](home)
 
 FAQ
-
+[API](api)
 ### Configuration
 
 * [Configuration File](config-json)
@@ -24,8 +26,8 @@ FAQ
 
 ### Hardware
 
-* [Remote](https://github.com/YIO-Remote/documentation/wiki/Hardware:-remote)
-* [Dock](https://github.com/YIO-Remote/documentation/wiki/Hardware:-dock)
+* [Remote](hardware-remote)
+* [Dock](hardware-dock)
 
 ### Developers
 
