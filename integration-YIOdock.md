@@ -1,6 +1,2 @@
-IR control integration. This integration loads up the saved IR codes and sends IR blasting commands to the dock from a `remote` interface.
-
-The currently supported devices are:
-- [x] Remotes
-
-The IR integration is default and automatically gets configured.
+YIO Dock integration is available by default and makes sure, the Remote and the Dock can communicate. This integration is also responsible for the Infrared signal handling.  
+There is no need to configure anything from user side.

@@ -7,4 +7,4 @@ The currently supported devices are:
 - [ ] ~~Media players~~ (not supported by Domoticz)
 - [ ] ~~PVR / TV~~ (not supported by Domoticz)
 
-Example config.json file for Homey Integration will be available later.
+Example config.json file for Domoticz Integration will be available later.
