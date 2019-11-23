@@ -2,7 +2,7 @@ The YIO remotes is designed as [HID](https://en.wikipedia.org/wiki/Human_interfa
 
 ### YIO Remote Hardware
 
-  * based on a **Raspberry Pi Zero W** (used as mainboard and prived connections via Wi-Fi and Bluetooth)
+  * based on a **Raspberry Pi Zero W** (used as mainboard and provides connections via Wi-Fi and Bluetooth)
   * **13 customizable physical buttons** (2 different functions at each button can be assigned)
   * **3.5" high resolution capacitive touchsreen** (480x800px resolution)
   * **ambient light sensor** (detects you light scenario and dims / brightens the display)
