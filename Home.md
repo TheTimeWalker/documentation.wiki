@@ -17,22 +17,22 @@ If anything is missing our you would like to have additional information, do not
 
 ## Section Overview
 
-# Configuration
+#### Configuration
 
 In this section you will find information about the assembly of the DIY Kit and also what is required prior to use the YIO remote and it's dock.
 
-# Hardware
+#### Hardware
 
 In this section you will find informations about the hardware that is used to build the YIO remote and dock. As well as a list of suppoerted / tested Infrared extenders that can be used with the dock.
 
-# Integrations
+#### Integrations
 
 In this section you will find all available integrations and informations about what is required to use a integration. If you would like to add your integration, do not hesitate to get in contact with us.
 
-# Developers
+#### Developers
 
 In this section you will find helpfull information about different developer topics. If you require something you do not find here, do not hesitate to get in contact with us.
 
-# YIO Links
+#### YIO Links
 
 Under this topic you find YIOs Project Homepage as well as our social media channels. You can get in contact with the YIO team on any of the mentioned links. We will make sure to provide you with an answere as fast as we can.
