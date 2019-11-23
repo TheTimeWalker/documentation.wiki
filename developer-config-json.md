@@ -4,11 +4,11 @@
 The config.json file is used by the YIO software to determine the integrations, the look and use of YIO.  
 In this file all data is stored from YIO, so if you like to make a backup of your data, you only need to save this File.  
 The following things can be defined in YIOs config file:
-- [Entities](config-json#entities-section)  
-- [Integrations](config-json#integration-section)  
-- [Settings](config-json#settings-section)  
-- [UI_Config](config-json#ui_config-section)
-- [Remote](config-json#remote-section)
+- [Entities](developer-config-json#entities-section)  
+- [Integrations](developer-config-json#integration-section)  
+- [Settings](developer-config-json#settings-section)  
+- [UI_Config](developer-config-json#ui_config-section)
+- [Remote](developer-config-json#remote-section)
 
 ## Entities Section
 At the Entity Section you define what devices will be available at the YIO GUI. YIO is not limiting you to define areas.  
