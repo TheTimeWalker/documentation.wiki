@@ -18,7 +18,7 @@ If anything is missing our you would like to have additional information, do not
 
 ## Supported Entities
 
-Following entities are available from YIO. To check if the provided entity is also supported from your integration please check on the integration wiki site.  
+Following entities are available from YIO. To check if the provided entity is also supported from your integration please check the integrations wiki page.  
 - [ ] - not yet supported, but planned
 - [x] - support available  
 
@@ -28,6 +28,29 @@ Entities:
 - [x] Lights
 - [x] Media players
 - [ ] PVR / TV
+
+## Available Integrations
+
+Following integrations are available for YIO. To check what each integration is offering right now, please check the integration section.  
+- [ ] - not yet supported, but planned
+- [x] - support available  
+
+Integrations:
+- [ ] Domoticz
+- [x] Home Assistant (main)
+- [x] Homey (main)
+- [ ] openHAB
+- [x] Roon
+- [x] Spotify (direct)
+- [x] YIO Dock (mandatory)
+
+Markings behind Integrations are used to show the following:  
+**(direct)** - Integration is used by YIO to directly communicate with hardware or software and not using a hub or platform in the middle.  
+**(main)** - Integration used by YIO Team developers to enhance the support YIO provides. These are most likely ahead of other integrations when it comes to support of new entities.  
+**(mandatory)** - Integration that is required to be available to make a great user experience.  
+
+Integrations marked with (main) are used by YIO Team Developers to enhance the Support YIO provides and are most likely ahead of other intefrations when it comes to support of different entities.  
+Integrations marked with (mandatory) 
 
 ## Section Overview
 
