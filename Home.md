@@ -22,7 +22,7 @@ Following entities are available from YIO. To check if the provided entity is al
 - [ ] - not yet supported, but planned
 - [x] - support available  
 
-
+Entities:
 - [x] Blinds
 - [ ] Heating
 - [x] Lights
