@@ -11,22 +11,7 @@ You can find more Information about (or contribute to) YIO in this documentation
 - [YIO YouTube](http://video.yio-remote.com/)  
 - [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
 
-Our **documentation repository** is split into sections as visible below:
- - [Dock Software](https://github.com/YIO-Remote/documentation/wiki/dock)
- - [Hardware](https://github.com/YIO-Remote/documentation#hardware)
-   * [Hardware: Dock](https://github.com/YIO-Remote/documentation/wiki/Hardware:-dock)
-   * [Firmware: Dock](https://github.com/YIO-Remote/documentation/wiki/Firmware:-Dock)
- - [Integrations](https://github.com/YIO-Remote/documentation#integrations)
-   * [Domoticz](Domoticz-integration)
-   * [Home Assistant](Home-Assistant-integration)
-   * [Homey](Homey-integration)
-   * [openHAB](OpenHAB-integration)
-   * [Roon](Roon-integration)
-   * [Infrared](IR-integration)
-   * [YIO API](YIO-API)
-- [Operating System](https://github.com/YIO-Remote/documentation#operating-system)
-- [Remote Software](https://github.com/YIO-Remote/documentation#remote-software)
-- [Web Configuration](https://github.com/YIO-Remote/documentation#web-configuration)
+
 
 ## Dock Software
 In the Dock Software repository you can find the latest build of the YIO Dock Software.  

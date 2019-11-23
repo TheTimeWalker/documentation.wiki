@@ -1,8 +1,8 @@
 YIO is providing two API Serices one for the YIO Dock and one for the YIO Remote. To find out more about the two different APIs follow the documentation beneth.    
 
 
-[YIO Dock API](api#yio-dock-api)  
-[YIO Remote API](api#yio-dock-api)  
+[YIO Dock API](YIO-API#yio-remote-api)  
+[YIO Remote API](YIO-API#yio-remote-api)  
 
 
 All messages send needs JSON format.  

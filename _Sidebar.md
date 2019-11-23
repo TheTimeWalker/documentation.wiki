@@ -2,8 +2,9 @@
 
 [Home](home)
 
-FAQ
-[API](YIO-api)
+FAQ  
+[API](YIO-API)  
+
 ### Configuration
 
 * [Configuration File](config-json)
