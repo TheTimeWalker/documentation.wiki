@@ -1,5 +1,3 @@
-# Roon integration
-
 This integration hub is intended for control of **ROON servers** with the **YIO remote**. (https://github.com/YIO-Remote).
 It is port of Roonlabs Javascript API (https://github.com/RoonLabs) to Qt/C++. 
 The QtRoon* part is also usable for other Qt/ROON integrations.
