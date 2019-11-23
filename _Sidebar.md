@@ -4,8 +4,7 @@
 [FAQ](FAQ)  
 
 ## Configuration
-
-[Configuration File](config-json)  
+  
 Initial Setup  
 [Web Interface](configuration-webInterface)  
 
@@ -29,6 +28,7 @@ Initial Setup
 [API](API)  
 Architecture  
 Build Environment  
+[Configuration File](developer-config-json)
 [Entity Types](entity-types)  
 [Configuration](yio-configuration)  
 Coding Style  

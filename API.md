@@ -1,15 +1,39 @@
-YIO is providing two API Serices one for the YIO Dock and one for the YIO Remote. To find out more about the two different APIs follow the documentation beneth.    
+YIO is providing several API Services. To find out more about the different APIs follow the documentation beneth.    
 
-
+[YIO Config API](API#yio-config-api)
 [YIO Dock API](API#yio-remote-api)  
 [YIO Remote API](API#yio-remote-api)  
 
+# YIO Config API
 
-All messages send needs JSON format.  
+The configuration is stored in `config.json` on the boot partition of the SD card.
 
-## YIO Dock API
+### Accessing the configuration
+The configuration class has the following methods:
+
+`config.read` gives a JSON object. You can also access specific keys within this object: `config.read.settings.darkmode` for example.
+
+`config.write` needs a JSON object to write. Example: `config.write = newconfig;` Please note, that this has to be the full configuration. If you want to change part of a config, do the following:
+
+      var tmp = config.read;
+      tmp.settings.darmkmode = false;
+      config.write = tmp;
+
+
+`config.readConfig(<path to config file>)` reads the config file from a file.
+
+`config.writeConfig()` saves the config to the config file.
+
+From C++ side, you can access the same methods:
+- include the header file:
+`#include "config.h`
+- call a function 
+`Config::getInstance()->read();`
+
+# YIO Dock API
 
 There's a websocket based API for communicating with the dock, running on port 946(YIO) ws://<IP>:946. The API is used to configure the dock, let it know the remote needs charging and for sending / receiving infrared signals.  
+Messages are sent in JSON format.
 
 ### Authentication
 When a client connects, the remote sends a JSON message:
@@ -118,11 +142,11 @@ Inform the dock that the remote battery is charged.
         "command":"remote_charged"
       }
 
-## YIO Remote API
+# YIO Remote API
 
-There's a websocket based API for communicating with the remote, running on port 946(YIO). Mainly used by the web configurator tool and the YIO Dock. 
-
-The API automatically starts on power up and is always running in the background. The API is stopped, before wifi is turned off and started, after wifi is turned on.
+There's a websocket based API for communicating with the remote, running on port 946(YIO). Mainly used by the web configurator tool and the YIO Dock.  
+The API automatically starts on power up and is always running in the background. The API is stopped, before wifi is turned off and started, after wifi is turned on.  
+Messages are sent in JSON format.
 
 ### Using the API
 You can access the API from the QML side:

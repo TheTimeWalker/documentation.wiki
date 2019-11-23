@@ -1,1 +1,1 @@
-YIO Remote Project Documantation Wiki https://www.yio-remote.com
+YIO Remote Project Documentation Wiki Page https://www.yio-remote.com
