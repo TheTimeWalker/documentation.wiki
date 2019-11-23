@@ -23,7 +23,7 @@ FAQ
 
 ### Hardware
 
-* [Remote](Hardware:-remote)
+* [Remote](https://github.com/YIO-Remote/documentation/wiki/Hardware:-remote)
 * [Dock](https://github.com/YIO-Remote/documentation/wiki/Hardware:-dock)
 
 ### Developers
