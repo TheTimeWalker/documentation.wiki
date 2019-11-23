@@ -1,3 +1,5 @@
+> **(under initial development)**
+
 Home automation software ([website](https://www.domoticz.com)) for which an integration has been written. This enables certain devices exposed by Domoticz to be controllable by the YIO remote.
 
 The currently supported devices are:
