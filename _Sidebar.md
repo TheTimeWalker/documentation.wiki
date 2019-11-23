@@ -2,10 +2,10 @@
 
 [Home](home)
 
-FAQ  
 [API](YIO-API)  
+[FAQ - Frequently Ask Question](FAQ)
 
-### Configuration
+## Configuration
 
 * [Configuration File](config-json)
 * Initial Setup
@@ -20,10 +20,6 @@ FAQ
 * [Roon](integration-roon)
 * [Spotify](integration-spotify)
 * [YIO Dock](integration-YIOdock)
-
-### API
-* [API: YIO Remote](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Remote)
-* [API: YIO Dock](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Dock)
 
 ### Hardware
 
