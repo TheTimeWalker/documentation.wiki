@@ -10,11 +10,11 @@ FAQ
 
 ### Integrations
 
-* [Domoticz](Domoticz-integration)
-* [Home Assistant](Home-Assistant-integration)
-* [Homey](Homey-integration)
-* [openHAB](OpenHAB-integration)
-* [Roon](Roon-integration)
+* [Domoticz](integration-domoticz)
+* [Home Assistant](integration-homeAssistant)
+* [Homey](integration-homey)
+* [openHAB](integration-openHAB)
+* [Roon](integration-roon)
 * [Built-in IR](IR-integration)
 
 ### API
