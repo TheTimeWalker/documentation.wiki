@@ -11,8 +11,6 @@ You can find more Information about (or contribute to) YIO in this documentation
 - [YIO YouTube](http://video.yio-remote.com/)  
 - [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
 
-
-
 ## Dock Software
 In the Dock Software repository you can find the latest build of the YIO Dock Software.  
 Later you will find Information how to upload the Software to your YIO Dock here.
@@ -27,5 +25,3 @@ To build the UI / UX Interface for YIO, the Open Source version of QT is used.
 ## Remote Software
 In the Remote Software repository you can find the latest build of the YIO Remote Software.  
 Later you will find Information how to upload the Software to your YIO Remote here.
-
-
