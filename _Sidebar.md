@@ -27,12 +27,12 @@ Supported IR Extenders
 
 ## Developers
 
-[API](API)  
+[API](developer-API)  
 Architecture  
 Build Environment  
 Coding Style  
-[Configuration File](developer-config-json)
-[Entity Types](entity-types)  
+[Configuration File](developer-config-json)  
+[Entity Types](developer-entity-types)  
 Pull Requests  
 
 # YIO Links
