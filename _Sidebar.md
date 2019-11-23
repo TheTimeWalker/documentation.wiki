@@ -15,7 +15,8 @@ FAQ
 * [Homey](integration-homey)
 * [openHAB](integration-openHAB)
 * [Roon](integration-roon)
-* [Built-in IR](IR-integration)
+* [Spotify](integration-spotify)
+* [YIO Dock](integration-YIOdock)
 
 ### API
 * [API: YIO Remote](https://github.com/YIO-Remote/documentation/wiki/API:-YIO-Remote)
