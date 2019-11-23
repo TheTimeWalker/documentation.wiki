@@ -1,14 +1,18 @@
 ## YIO Wiki Menu
 
 [Home](home)  
-[API](YIO-API)  
 [FAQ](FAQ)
 
 ## Configuration
 
 [Configuration File](config-json)
 Initial Setup
-Web Interface
+[Web Interface](configuration-webInterface)
+
+## Hardware
+
+[Remote](hardware-remote)
+[Dock](hardware-dock)
 
 ## Integrations
 
@@ -20,13 +24,9 @@ Web Interface
 [Spotify](integration-spotify)
 [YIO Dock](integration-YIOdock)
 
-## Hardware
-
-[Remote](hardware-remote)
-[Dock](hardware-dock)
-
 ## Developers
 
+[API](API)
 Architecture
 Build Environment
 [Entity Types](entity-types)
