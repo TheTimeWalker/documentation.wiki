@@ -3,7 +3,7 @@
 [Home](home)
 
 FAQ
-[API](api)
+[API](YIO-api)
 ### Configuration
 
 * [Configuration File](config-json)
