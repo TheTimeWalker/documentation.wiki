@@ -1,9 +1,8 @@
-### YIO Wiki Menu
+## YIO Wiki Menu
 
-[Home](home)
-
+[Home](home)  
 [API](YIO-API)  
-[FAQ - Frequently Ask Question](FAQ)
+[FAQ](FAQ)
 
 ## Configuration
 
@@ -11,7 +10,7 @@
 * Initial Setup
 * Web Interface
 
-### Integrations
+## Integrations
 
 * [Domoticz](integration-domoticz)
 * [Home Assistant](integration-homeAssistant)
@@ -21,12 +20,12 @@
 * [Spotify](integration-spotify)
 * [YIO Dock](integration-YIOdock)
 
-### Hardware
+## Hardware
 
 * [Remote](hardware-remote)
 * [Dock](hardware-dock)
 
-### Developers
+## Developers
 
 * Architecture
 * Build Environment
@@ -35,7 +34,7 @@
 * Coding Style
 * Pull Requests
 
-### More about YIO
+# More about YIO
 
 * [YIO Homepage](https://yio-remote.com)  
 * [YIO Discord Channel](http://chat.yio-remote.com)  
