@@ -1,38 +1,38 @@
 ## YIO Wiki Menu
 
 [Home](home)  
-[FAQ](FAQ)
+[FAQ](FAQ)  
 
 ## Configuration
 
-[Configuration File](config-json)
-Initial Setup
-[Web Interface](configuration-webInterface)
+[Configuration File](config-json)  
+Initial Setup  
+[Web Interface](configuration-webInterface)  
 
 ## Hardware
 
-[Remote](hardware-remote)
-[Dock](hardware-dock)
+[Remote](hardware-remote)  
+[Dock](hardware-dock)  
 
 ## Integrations
 
-[Domoticz](integration-domoticz)
-[Home Assistant](integration-homeAssistant)
-[Homey](integration-homey)
-[openHAB](integration-openHAB)
-[Roon](integration-roon)
-[Spotify](integration-spotify)
-[YIO Dock](integration-YIOdock)
+[Domoticz](integration-domoticz)  
+[Home Assistant](integration-homeAssistant)  
+[Homey](integration-homey)  
+[openHAB](integration-openHAB)  
+[Roon](integration-roon)  
+[Spotify](integration-spotify)  
+[YIO Dock](integration-YIOdock)  
 
 ## Developers
 
-[API](API)
-Architecture
-Build Environment
-[Entity Types](entity-types)
-[Configuration](yio-configuration)
-Coding Style
-Pull Requests
+[API](API)  
+Architecture  
+Build Environment  
+[Entity Types](entity-types)  
+[Configuration](yio-configuration)  
+Coding Style  
+Pull Requests  
 
 # More about YIO
 
