@@ -12,8 +12,21 @@ You can find more Information about (or contribute to) YIO in this documentation
 - [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
 
 ## About this Wiki
+
 This Wiki should help everybody to understand the YIO Project better. It also is split into different sections via the menu to provide a better overview.  
 If anything is missing our you would like to have additional information, do not hesitate to get in contact with us.  
+
+## Supported Entities
+
+Following entities are available from YIO. To check if the provided entity is also supported from your integration please check on the integration wiki site.
+[ ] - not yet supported, but planned
+[x] - support available  
+
+- [x] Blinds
+- [ ] Heating
+- [x] Lights
+- [x] Media players
+- [ ] PVR / TV
 
 ## Section Overview
 
