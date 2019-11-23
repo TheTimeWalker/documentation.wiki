@@ -18,9 +18,10 @@ If anything is missing our you would like to have additional information, do not
 
 ## Supported Entities
 
-Following entities are available from YIO. To check if the provided entity is also supported from your integration please check on the integration wiki site.
+Following entities are available from YIO. To check if the provided entity is also supported from your integration please check on the integration wiki site.  
 - [ ] - not yet supported, but planned
 - [x] - support available  
+
 
 - [x] Blinds
 - [ ] Heating
