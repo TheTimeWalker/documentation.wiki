@@ -65,12 +65,12 @@ It is the base class of "concrete" entity objects like *light*, *blind*, *mediap
 
 Access to the **generic attributes** from config.json
 
-    QString         type();		    // light, blind, ...
-    QString         area();		    // room name
-    QString         friendly_name();	    // name used in UI
-    QString         entity_id();	    // unique id
-    QString         integration();	    // intregration nane
-    QObject*        integrationObj();	    // integration object
+    QString         type();                 // light, blind, ...
+    QString         area();                 // room name
+    QString         friendly_name();        // name used in UI
+    QString         entity_id();            // unique id
+    QString         integration();          // integration name
+    QObject*        integrationObj();       // integration object
     QStringList     supported_features();   // list of supported features
 
     bool            isSupported(const QString& feature);
