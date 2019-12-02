@@ -15,21 +15,22 @@
 [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
 
 
+## Getting started
+[Assembly Guide](gettingstarted-assembly_guide)
+[Initial Setup](gettingstarted-initial_setup)
+
 
 ## Configuration
-
-Assembly Guide  
-Initial Setup  
 [Web Interface](configuration-webInterface)  
 
-## Hardware
 
+## Hardware
 [Dock](hardware-dock)  
 [Remote](hardware-remote)  
 Supported IR Extenders  
 
-## Integrations
 
+## Integrations
 [Domoticz](integration-domoticz)  
 [Home Assistant](integration-homeAssistant)  
 [Homey](integration-homey)  
@@ -38,12 +39,17 @@ Supported IR Extenders
 [Spotify](integration-spotify)  
 [YIO Dock](integration-YIOdock)  
 
-## Developers
 
-[API](developer-API)  
+## Developers
+**Build Environment**
+[Setup Qt IDE](developer-qt_ide)
+[Setup PlatformIO IDE](developer-platformio_ide)
+[Setup build root](developer-build_root)
+**API**
+[API](developer-API)
+**Generic**
 Architecture  
-Build Environment  
 Coding Style  
 [Configuration File](developer-config-json)  
 [Entity Types](developer-entity-types)  
-Pull Requests  
+Pull Requests 
