@@ -41,15 +41,15 @@ Supported IR Extenders
 
 
 ## Developers
-**Build Environment**
-[Setup Qt IDE](developer-qt_ide)
-[Setup PlatformIO IDE](developer-platformio_ide)
-[Setup build root](developer-build_root)
-**API**
-[API](developer-API)
-**Generic**
-Architecture  
-Coding Style  
-[Configuration File](developer-config-json)  
-[Entity Types](developer-entity-types)  
-Pull Requests 
+**Build Environment**                 
+[Setup Qt IDE](developer-qt_ide)                 
+[Setup PlatformIO IDE](developer-platformio_ide)                 
+[Setup build root](developer-build_root)                 
+**API**                 
+[API](developer-API)                 
+**Generic**                 
+Architecture                   
+Coding Style                   
+[Configuration File](developer-config-json)                   
+[Entity Types](developer-entity-types)                   
+Pull Requests                  
