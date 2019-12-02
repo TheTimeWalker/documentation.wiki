@@ -16,7 +16,7 @@
 
 
 ## Getting started
-[Assembly Guide](gettingstarted-assembly_guide)
+[Assembly Guide](gettingstarted-assembly_guide)               
 [Initial Setup](gettingstarted-initial_setup)
 
 
