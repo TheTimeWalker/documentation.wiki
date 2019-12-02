@@ -1,41 +1,18 @@
 # YIO (Your Input/Output) Touchscreen remote
 
-YIO is made by a smarthome enthusiast, it allows the user to directly interact with a smarthome hub system and extend its usage to the feel and response of a remote.  
-You can find more Information about (or contribute to) YIO in this documentation wiki or via the following links:
-
-- [YIO Homepage](https://yio-remote.com)  
-- [YIO Discord Channel](http://chat.yio-remote.com)  
-- [YIO Facebook](https://www.facebook.com/YIOremote)  
-- [YIO Instagram](https://www.instagram.com/yioremote/)  
-- [YIO Twitter](https://twitter.com/yioremote)  
-- [YIO YouTube](http://video.yio-remote.com/)  
-- [YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
+YIO is a open source remote developed by a group of smart home enthusiasts. YIO as a OS/Software/Firmware is available for the raspberry Pi zero W (and dedicated hardware like IO, Display) while other hardware is technically supported. YIO allows users to directly interact with their smart home hub systems by using our modular integration system and extend it's usage to the feel and response of a high tech smart remote.
 
 ## About this Wiki
 
-This Wiki should help everybody to understand the YIO Project better. It also is split into different sections via the menu to provide a better overview.  
-If anything is missing our you would like to have additional information, do not hesitate to get in contact with us.  
-
-## Supported Entities
-
-Following entities are available from YIO. To check if the provided entity is also supported from your integration please check the integrations wiki page.  
-- [ ] - not yet supported, but planned
-- [x] - support available  
-
-Entities:
-- [x] Blinds
-- [ ] Heating
-- [x] Lights
-- [x] Media players
-- [ ] PVR / TV
+This Wiki will provide all documentation regarding usage, hardware, software, features and more. Let us know if any documentation isn't clear or missing information.
 
 ## Available Integrations
 
-Following integrations are available for YIO. To check what each integration is offering right now, please check the integration section.  
-- [ ] - not yet supported, but planned
-- [x] - support available  
+YIO interacts with other systems and devices by using a modular integration system. A integration allows YIO to support connected devices per integration. The list below shows supported integrations.
+- [ ] not yet supported, but planned
+- [x] support available  
 
-Integrations:
+**Integrations:**
 - [ ] Domoticz
 - [x] Home Assistant (main)
 - [x] Homey (main)
@@ -49,24 +26,17 @@ Markings behind Integrations are used to show the following:
 **(main)** - Integration used by YIO Team developers to enhance the support YIO provides. These are most likely ahead of other integrations when it comes to support of new entities.  
 **(mandatory)** - Integration that is required to be available to make a great user experience.  
 
-## Section Overview
 
-#### Configuration
+## Entities
 
-In this section you will find information about the assembly of the DIY Kit and also what is required prior to use the YIO remote and it's dock.
+Entities are the supported device types with YIO, The following entities are currently supported by YIO. New entities are being introduced with new YIO updates. The list below shows supported entities, be sure to check the integration documentation for the supported entities by a integration.
 
-#### Hardware
+- [ ] not yet supported, but planned
+- [x] support available  
 
-In this section you will find informations about the hardware that is used to build the YIO remote and dock. As well as a list of suppoerted / tested Infrared extenders that can be used with the dock.
-
-#### Integrations
-
-In this section you will find all available integrations and informations about what is required to use a integration. If you would like to add your integration, do not hesitate to get in contact with us.
-
-#### Developers
-
-In this section you will find helpfull information about different developer topics. If you require something you do not find here, do not hesitate to get in contact with us.
-
-#### YIO Links
-
-Under this topic you find YIOs Project Homepage as well as our social media channels. You can get in contact with the YIO team on any of the mentioned links. We will make sure to provide you with an answere as fast as we can.
+**Entities:**
+- [x] Blinds
+- [x] Lights
+- [x] Media players
+- [ ] Heating
+- [ ] PVR / TV  
