@@ -254,6 +254,27 @@ and a list of play commands which can be applied to the list items
 
     QStringList playCommands; // PLAY, SHUFFLE, RADIO
 
+### Weather entity
+
+    state enum :          OFFLINE = 0, ONLINE = 1
+    attributes enum :     STATE, CURRENT, FORECAST
+    specific attributes : current, forecast
+
+Current is a structure of weatherdata, forecast is a list of up to 5 such structures.
+
+A structure contains
+
+    QString     date;         // Short name of the day
+    QString     description;  // Short weather description "mostly cloudy"
+    QString     imageurl;     // Icon url
+    QString     temp;         // Current, min, max of the day temperature including unit
+    QString     rain;         // Rain in  mm
+    QString     snow;         // snow in mm
+    QString     wind;         // wind in km/h
+    QString     humidity;     // humidity in %
+    
+    The value strings contains the values including unit (°C). 
+
 ## Code samples
 
 #### Integration code snippets
