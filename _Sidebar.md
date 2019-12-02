@@ -1,7 +1,20 @@
 ## YIO Wiki Menu
 
 [Home](home)  
-[FAQ](FAQ)  
+[FAQ](FAQ)
+
+## YIO Social
+[YIO Homepage](https://yio-remote.com)
+[YIO Community](https://community.yio-remote.com/)
+[YIO Github](https://github.com/YIO-Remote)
+[YIO Discord Channel](http://chat.yio-remote.com)  
+[YIO Facebook](https://www.facebook.com/YIOremote)  
+[YIO Instagram](https://www.instagram.com/yioremote/)  
+[YIO Twitter](https://twitter.com/yioremote)  
+[YIO YouTube](http://video.yio-remote.com/)  
+[YIO Translation](https://translate.yio-remote.com) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/yio-remote-translation/localized.svg)](https://crowdin.com/project/yio-remote-translation)
+
+
 
 ## Configuration
 
