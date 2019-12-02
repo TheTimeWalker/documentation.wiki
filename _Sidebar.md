@@ -47,12 +47,3 @@ Coding Style
 [Configuration File](developer-config-json)  
 [Entity Types](developer-entity-types)  
 Pull Requests  
-
-# YIO Links
-
-[YIO Homepage](https://yio-remote.com)  
-[YIO Discord Channel](http://chat.yio-remote.com)  
-[YIO Facebook](https://www.facebook.com/YIOremote)  
-[YIO Instagram](https://www.instagram.com/yioremote/)  
-[YIO Twitter](https://twitter.com/yioremote)  
-[YIO YouTube](http://video.yio-remote.com/)  
