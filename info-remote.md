@@ -9,7 +9,7 @@ The YIO remote uses a powerfull core to interact with 3rd party hubs and devices
 ## User interface.
 The user interface is designed to be adoptable by anyone that can use a smartphone app. Our goal is to provide UI choices that look clean and simple while offering as many features as posible.
 
-![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-example.png) 
+![YIO User interface](https://github.com/YIO-Remote/documentation/blob/master/images/ui-example.png) 
 
 1. Notification indicator
 2. Current time
@@ -24,15 +24,22 @@ The user interface is designed to be adoptable by anyone that can use a smartpho
 
 
 
-#### Pages
+### Pages
 The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. A page could be used to segment rooms, areas, a specific purpose or anything else that makes sense to you.
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
 
-#### Groups
+### Groups
 A custom page consists of one or more groups. Groups are a set of entities that can be defined by the user. Groups are another way of organizing entities. A group can be configured to have a group switch, this switch can turn on/off every device within the group at once.
-![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
+![YIO Groups](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
+
+### Favorites
+![YIO Favorites](https://github.com/YIO-Remote/documentation/blob/master/images/ui-favorites.png) 
+
+### Settings
+![YIO settings](https://github.com/YIO-Remote/documentation/blob/master/images/ui-settings.png) 
+
 
 #### Customization
-The YIO interface uses a configurable userinterface to allow users to customize the interface structure to their needs while maintaining the same look and feel among all installments.
+The YIO interface can be configured using the web configurator. Here the user can add Profiles, Pages, groups and manage their integrations and entities.
 
