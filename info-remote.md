@@ -33,11 +33,19 @@ The interface selection is based on pages that can be swiped left and right. A p
 A custom page consists of one or more groups. Groups are a set of entities that can be defined by the user. Groups are another way of organizing entities. A group can be configured to have a group switch, this switch can turn on/off every device within the group at once.
 ![YIO Groups](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
 
-### Favorites
+### Favorites page
+The favorites page is a reserved page that do not show groups but entities directly. The favorites page is a optional page that like all pages can be sorted at any place.
 ![YIO Favorites](https://github.com/YIO-Remote/documentation/blob/master/images/ui-favorites.png) 
 
-### Settings
-![YIO settings](https://github.com/YIO-Remote/documentation/blob/master/images/ui-settings.png) 
+### Settings page
+The settings page is a reserved page that offers all user settings. The settings page is a optional page that like all pages can be sorted at any place.
+
+![YIO settings](https://github.com/YIO-Remote/documentation/blob/master/images/ui-settings.png)
+
+
+
+### Profiles
+![YIO Profiles](https://github.com/YIO-Remote/documentation/blob/master/images/ui-profiles.png)
 
 
 #### Customization
