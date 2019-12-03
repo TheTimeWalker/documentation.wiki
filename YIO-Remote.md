@@ -11,6 +11,11 @@ The user interface is designed to be adoptable by anyone that has ever used a sm
 
 `RENDER OF UI WITH LINES TO COMPONENTS TO PROVIDE INFORMATION OF THE UI`
 
+- Explaination of UI elements.
+
+**Pages**
+
+
 ### Customization
 The YIO interface uses a configurable userinterface to allow users to customize the interface structure to their needs while maintaining the same look and feel among all installments.
 
