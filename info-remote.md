@@ -14,9 +14,14 @@ The user interface is designed to be adoptable by anyone that has ever used a sm
 - Explaination of UI elements.
 
 #### Pages
-The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Custom pages display entities in groups.
+The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages.
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
+
+#### Groups
+The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages.
+
+![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
 
 #### Customization
 The YIO interface uses a configurable userinterface to allow users to customize the interface structure to their needs while maintaining the same look and feel among all installments.
