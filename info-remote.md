@@ -22,6 +22,8 @@ The user interface is designed to be adoptable by anyone that can use a smartpho
 9. Active page selection
 10. Page selection.
 
+
+
 #### Pages
 The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. This could be room images or purpose based images, anything that makes sense to the user.
 
