@@ -13,7 +13,7 @@ The user interface is designed to be adoptable by anyone that has ever used a sm
 
 - Explaination of UI elements.
 
-**Pages**
+#### Pages
 The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Custom pages display entities in groups.
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
