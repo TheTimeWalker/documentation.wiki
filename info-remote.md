@@ -30,7 +30,7 @@ The interface selection is based on pages that can be swiped left and right. A p
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
 
 #### Groups
-A custom page consists of one or more groups. These groups are defined by the user and group a set of entities. The user can choose to group entitys by type, area or anything else that makes sense to the user.
+A custom page consists of one or more groups. Groups are a set of entities that can be defined by the user. Groups are another way of organizing entities. A group can be configured to have a group switch, this switch can turn on/off every device within the group at once.
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
 
 #### Customization
