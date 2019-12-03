@@ -18,6 +18,6 @@ The interface selection is based on pages that can be swiped left and right. A p
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
 
-### Customization
+#### Customization
 The YIO interface uses a configurable userinterface to allow users to customize the interface structure to their needs while maintaining the same look and feel among all installments.
 
