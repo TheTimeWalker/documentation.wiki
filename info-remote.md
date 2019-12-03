@@ -39,15 +39,14 @@ The favorites page is a reserved page that do not show groups but entities direc
 
 ### Settings page
 The settings page is a reserved page that offers all user settings. The settings page is a optional page that like all pages can be sorted at any place.
-
 ![YIO settings](https://github.com/YIO-Remote/documentation/blob/master/images/ui-settings.png)
 
-
-
 ### Profiles
+Profiles can be selected by holding the status bar for 1 second. A profile consist of a group of pages.
+Every user can have their own UI preferences. Configurate profiles through the web configurator.
 ![YIO Profiles](https://github.com/YIO-Remote/documentation/blob/master/images/ui-profiles.png)
 
 
 #### Customization
-The YIO interface can be configured using the web configurator. Here the user can add Profiles, Pages, groups and manage their integrations and entities.
+The YIO interface can be configured by using the web configurator. Here the user can add Profiles, Pages, Groups and manage their integrations, settings and entities.
 
