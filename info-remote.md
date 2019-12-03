@@ -7,11 +7,20 @@ The YIO remote uses a powerfull core to interact with 3rd party hubs and devices
 
 
 ## User interface.
-The user interface is designed to be adoptable by anyone that has ever used a smartphone app. Our goal is to provide UI choices that look clean and simple while offering aa many features of the end nodes as posible.
+The user interface is designed to be adoptable by anyone that can use a smartphone app. Our goal is to provide UI choices that look clean and simple while offering as many features as posible.
 
-`RENDER OF UI WITH LINES TO COMPONENTS TO PROVIDE INFORMATION OF THE UI`
+![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-example.png) 
 
-- Explaination of UI elements.
+1. Notification indicator
+2. Current time
+3. Battery status indicator
+4. Active page name
+5. Group name
+6. Group power switch
+7. Entity
+8. Entity power switch
+9. Active page selection
+10. Page selection.
 
 #### Pages
 The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. This could be room images or purpose based images, anything that makes sense to the user.
