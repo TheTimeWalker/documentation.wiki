@@ -1,6 +1,8 @@
 ## YIO Wiki Menu
 
 [Home](home)  
+[Remote](info-remote)  
+[Dock](info-Dock)  
 [FAQ](FAQ)
 
 ## YIO Social
