@@ -14,13 +14,12 @@ The user interface is designed to be adoptable by anyone that has ever used a sm
 - Explaination of UI elements.
 
 #### Pages
-The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages.
+The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. This could be room images or purpose based images, anything that makes sense to the user.
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
 
 #### Groups
-The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages.
-
+A custom page consists of one or more groups. These groups are defined by the user and group a set of entities. The user can choose to group entitys by type, area or anything else that makes sense to the user.
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-groups.png) 
 
 #### Customization
