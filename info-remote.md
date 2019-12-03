@@ -25,7 +25,7 @@ The user interface is designed to be adoptable by anyone that can use a smartpho
 
 
 #### Pages
-The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. This could be room images or purpose based images, anything that makes sense to the user.
+The interface selection is based on pages that can be swiped left and right. A page can either be the favourite, settings page or custom pages. Pages have an image header providing more visual information to a page. A page could be used to segment rooms, areas, a specific purpose or anything else that makes sense to you.
 
 ![YIO Pages](https://github.com/YIO-Remote/documentation/blob/master/images/ui-pages.png) 
 
