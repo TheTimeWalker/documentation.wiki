@@ -1,6 +1,6 @@
 # Logging
 
-The Logger class is intende for use in QML and C++ code inside the remote 
+The Logger class is intended for use in QML and C++ code inside the remote 
 itself and also in the integration DLL's. Qt logging system use a *QtMsgType* 
 as "severity". Unfortunately it is not sorted as usually. The highest value has *QtInfoMsg*.
 So I had to introduce some workarround to define a logging level to filter the loggings in this sequence :
@@ -14,12 +14,12 @@ So I had to introduce some workarround to define a logging level to filter the l
     * Log **message counter** per severity (*QtMsgType*).   
     * **Log level** 
 * **Write** functions for use from QML
-* Log messages can optionally show the source file and the line number (*qDebug* feature).
+* Log messages can optionally show the source file and the line number (**showSourcePos**).
 * Function to set the log level per category (**setCategoryLogLevel**)
 * Function to register a log category and its *QLoggingCategory* instance (**defineLogCategory**).
 When log level of a category is changed the *QLoggingCategory* instance is updated accordingly.
-* I assume that an integration plugin has its own logging category. Integrations **load** function registers the plugins.
-So **Logger** class can contol also the integrations log. Integrations must implement the new **setLogEnabled** function.
+* We assume that an integration plugin has its own logging category. Integrations **load** function registers the plugins.
+So **Logger** class can control also the integrations log. Integrations must implement the new **setLogEnabled** function.
 * Log **targets** can be individually enabled, disabled
     * **debug** : The Qt Creators console 
     * **file** : A log file (created every new hour), with purge function
@@ -59,12 +59,12 @@ It is better not to send every message individually. The web configurator has to
     // path :       directory for log file, if empty no log file
     // logLevel :   default log level, will be overwritten by config setting.log
     // debug :      output to QtCreator DEBUG
-    // showSource : show qDebug ... source and line
+    // showSource : show qDebug ... source and line, set depending on debug/release build
     // queueSize :  maximum Queue size
     // purgeHours : purge at start
     explicit Logger (const QString& path, QtMsgType logLevel = QtDebugMsg, bool debug = true, bool showSource = false, int queueSize = 100, int purgeHours = 12, QObject *parent = nullptr);
 
-    // for use from C++ to register a Logging category
+    // for use from C++ to register a logging category
     // used by integrations to register plugin logging
     void   defineLogCategory   (const QString& category, int level, QLoggingCategory* loggingCategory = nullptr, IntegrationInterface* plugin = nullptr);
 
@@ -97,7 +97,7 @@ It is better not to send every message individually. The web configurator has to
         QLoggingCategory    _log;
     };
 
-The *QLoggingCategory* *_log* must be passed on to the integration instances and threads (I propose in the constructor, as reference). 
+The *QLoggingCategory* *_log* must be passed on to the integration instances and threads (We propose in the constructor, as reference). 
 
 **Important** : the log category **must** be the same as the plugin name !!!
 
@@ -116,14 +116,14 @@ Initial loglevel of an integration can be configured in config.json :
 All logger functions can be controlled by the YIO API (type is **log**).
 
 Actions :
-* **start**, target : (file|debug|queue)
-* **stop**,  target : (file|debug|queue)
+* **start**, target : (file|debug|queue), default is queue
+* **stop**,  target : (file|debug|queue), default is queue
 * **showsource**
 * **hidesource**
-* **setloglevel** category, level : (debug, info, warning, ctritoical, fatal)
+* **setloglevel** category, level : (debug, info, warning, ctritical, fatal)
 * **getmessages** count, level, categorylist (all when missing)
 
-sample result (time is unix time, type is severity) :
+sample result (time is unix timestamp, type is severity, *QtMsgType*) :
 
     {  "type":"log",
        "messages":
