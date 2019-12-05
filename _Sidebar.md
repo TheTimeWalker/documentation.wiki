@@ -54,4 +54,5 @@ Architecture
 Coding Style                   
 [Configuration File](developer-config-json)                   
 [Entity Types](developer-entity-types)                   
+[Logging](Logging)
 Pull Requests                  
