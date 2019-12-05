@@ -1,14 +1,15 @@
 YIO is providing several API Services. To find out more about the different APIs follow the documentation beneth.    
 
-[YIO Config API](API#yio-config-api)  
-[YIO Dock API](API#yio-remote-api)  
-[YIO Remote API](API#yio-remote-api)  
+[YIO Config API](#yio-config-api)  
+[YIO Dock API](#yio-remote-api)  
+[YIO Remote API](#yio-remote-api)  
 
 # YIO Config API
 
 The configuration is stored in `config.json` on the boot partition of the SD card.
 
-### Accessing the configuration
+## Accessing the configuration
+
 The configuration class has the following methods:
 
 `config.read` gives a JSON object. You can also access specific keys within this object: `config.read.settings.darkmode` for example.
@@ -19,23 +20,27 @@ The configuration class has the following methods:
       tmp.settings.darmkmode = false;
       config.write = tmp;
 
-
 `config.readConfig(<path to config file>)` reads the config file from a file.
 
 `config.writeConfig()` saves the config to the config file.
 
 From C++ side, you can access the same methods:
+
 - include the header file:
-`#include "config.h`
-- call a function 
-`Config::getInstance()->read();`
+
+      #include "config.h
+
+- call a function
+
+      Config::getInstance()->read();
 
 # YIO Dock API
 
-There's a websocket based API for communicating with the dock, running on port 946(YIO) ws://<IP>:946. The API is used to configure the dock, let it know the remote needs charging and for sending / receiving infrared signals.  
+There's a websocket based API for communicating with the dock, running on port 946 `ws://<IP>:946`. The API is used to configure the dock, let it know the remote needs charging and for sending / receiving infrared signals.  
 Messages are sent in JSON format.
 
-### Authentication
+## Authentication
+
 When a client connects, the remote sends a JSON message:
 
       {
@@ -72,7 +77,7 @@ Default authentication token is "0"
 
 After successful authentication the client is flagged to be able to communicate with the API.
 
-### API Commands
+## API Commands
 
 Configure dock friendly name:
 
@@ -148,50 +153,57 @@ There's a websocket based API for communicating with the remote, running on port
 The API automatically starts on power up and is always running in the background. The API is stopped, before wifi is turned off and started, after wifi is turned on.  
 Messages are sent in JSON format.
 
-### Using the API
+## Using the API
+
 You can access the API from the QML side:
 
-`api.start();`
-
+      api.start();
 
 or from C++ side:
-- include the header file:
-`#include "yioapi.h`
-- call a function 
-`YioAPI::getInstance()->start();` 
 
-### Authentication
+- include the header file:
+
+      #include "yioapi.h
+
+- call a function:
+
+      YioAPI::getInstance()->start();
+
+## Authentication
+
 When a client connects, the remote sends a JSON message:
 
       {
-      "type":"auth_required"
+        "type":"auth_required"
       }
 
 The client needs to respond with:
 
       {
-      "type":"auth",
-      "token": "<token>"
+        "type":"auth",
+        "token": "<token>"
       }
 
 If you don't provide a token or the token is invalid, you get an error message:
 
       {
-      "type":"auth",
-      "message": "Invalid token"
+        "type":"auth",
+        "message": "Invalid token"
       }
 
 or
 
       {
-      "type":"auth",
-      "message": "Token needed"
+        "type":"auth",
+        "message": "Token needed"
       }
 
 After successful authentication the client is flagged to be able to communicate with the API.
 
-### Messages
+## Messages
+
 When a message arrives from a flagged client, it gets emitted via the `messageReceived` signal. You can connect to this signal from QML or C++ to further process the message.
 
-### Sending messages
+## Sending messages
+
 You can send messages to all authenticated clients with the `sendMessage(QString msg)` method. The message should be stringified JSON.
