@@ -82,11 +82,56 @@ Use the Docker image for cross compilation and image creation. See [Setup Buildr
 
 ## Project Organization and Checkout
 
-TODO
+The YIO software is devided into multiple modules. Each module has its own Git repository:
+
+- remote-os contains the custom Linux build for Raspberry Pi Zero
+- remote-software contains the main remote application software
+- Each integration is in its own integration.xy repository
+
+To build the YIO Remote software the modules *must* be checked out in the same root folder. The root folder is from now on referred to as `$YIO_SRC`. See section _qmake Environment Variables_ for further information.
+
+Checkout projects:
+
+    # define root directory for project checkout
+    YIO_SRC=~/projects/yio
+
+    mkdir -p $YIO_SRC
+    cd $YIO_SRC
+    git clone https://github.com/YIO-Remote/remote-os.git
+    git clone https://github.com/YIO-Remote/remote-software.git
+    git clone https://github.com/YIO-Remote/integration.dock.git
+    git clone https://github.com/YIO-Remote/integration.home-assistant.git
+    git clone https://github.com/YIO-Remote/integration.homey.git
+    git clone https://github.com/YIO-Remote/integration.openweather.git
+    git clone https://github.com/YIO-Remote/integration.roon.git
+    git clone https://github.com/YIO-Remote/integration.spotify.git
+    
+    # switch to development branch
+    cd $YIO_SRC/remote-os
+    git checkout dev
+    cd $YIO_SRC/remote-software
+    git checkout dev
+    cd $YIO_SRC/integration.dock
+    git checkout dev
+    cd $YIO_SRC/integration.home-assistant
+    git checkout dev
+    cd $YIO_SRC/integration.homey
+    git checkout dev
+    cd $YIO_SRC/integration.spotify
+    git checkout dev
+
+The folder structure should look like this now:
+
+![Project folder structure](images/vm/proj_checkout-small.png)
 
 ## qmake Environment Variables
 
-TODO
+The following environment variables are optional but highly recommended to define in your user account:
+
+- YIO_SRC: defines the root directory of the YIO projects
+- YIO_BIN: defines the output directory of the binary builds
+
+TODO Buildroot variables
 
 ## Qt Creator Configuration
 
