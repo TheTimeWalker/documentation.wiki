@@ -120,6 +120,7 @@ Actions :
 * **stop**,  target : (file|debug|queue), default is queue
 * **showsource**
 * **hidesource**
+* **purge**, hours
 * **setloglevel** category, level : (debug, info, warning, ctritical, fatal)
 * **getmessages** count, level, categorylist (all when missing)
 
