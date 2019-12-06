@@ -35,6 +35,8 @@ Versions 19.04 and 19.10 have been tested as well. If you want long term support
 
 At the time of writing this guide the only fully working Ubuntu version with Windows Hyper-V was the provided 18.04.3 LTS version within Hyper-V. The newer 19.04 was not working with the advanced features like custom resolution!
 
+_TODO image / description Hyper-V Ubuntu install._
+
 #### Other Virtualization Software
 
 Download the desired Ubuntu Desktop ISO image from <https://ubuntu.com/download/desktop>.
@@ -157,8 +159,28 @@ _This topic is currently being created and worked on!_
             libncurses5-dev \
             libtool \
             patch \
+            python \
             texinfo
 
 4. Optional: Docker
 
 TODO
+
+## Checkout YIO Remote Project Repositories
+
+TODO
+
+See [QT Creator IDE Setup](developer-qt_ide.md).
+
+## Build Crosscompile Toolchain
+
+This step is optional and only required if you want to cross-compile the YIO Remote software for the Raspberry Pi Zero.  
+The crosscompile toolchain can be used by Qt Creator to directly build the software and deploy the binaries to the device.
+
+    cd $YIO_SRC/remote-os
+    git checkout dev
+    make SKIP_BUILD_IMAGE=y
+
+## Install Qt Runtime and Qt Development Tools
+
+See [QT Creator IDE Setup](developer-qt_ide.md).
