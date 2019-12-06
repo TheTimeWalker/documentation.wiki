@@ -55,7 +55,7 @@ Supported IR Extenders
 [Remote API](developer-API#yio-remote-api)  
 
 **Generic**  
-Architecture  
+[Architecture](developer-architecture)  
 Coding Style  
 [Configuration File](developer-config-json)  
 [Entity Types](developer-entity-types)  
