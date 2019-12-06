@@ -1,6 +1,14 @@
 # Ubuntu Developer VM
 
-This guide describes the setup of a Ubuntu VM for YIO Remote development.
+This guide describes the setup of a Ubuntu VM for the complete YIO Remote development.  
+The development VM supports:
+
+- Building, running and debugging the YIO Remote software on the Linux desktop.
+- Creating the custom Linux image for Raspberry Pi Zero using Buildroot.
+- Cross compiling the YIO Remote software for Raspberry Pi Zero.
+- Using Qt Creator to cross compile and deploy directly to the device.
+
+Since certain aspects are the same for local development on macOS and Windows, this guide focuses on Linux and cross compilation. Common tasks are documented in dedicated Wiki topics and will be referenced in this documentation.
 
 ## Prerequisites
 
@@ -33,9 +41,11 @@ Versions 19.04 and 19.10 have been tested as well. If you want long term support
 
 #### Windows Hyper-V
 
-At the time of writing this guide the only fully working Ubuntu version with Windows Hyper-V was the provided 18.04.3 LTS version within Hyper-V. The newer 19.04 was not working with the advanced features like custom resolution!
+At the time of writing this guide the only fully working Ubuntu version with Windows Hyper-V was the provided 18.04.3 LTS version within Hyper-V. The newer 19.04 was not working with the advanced Windows integration features like custom screen resolution with RDP!
 
-_TODO image / description Hyper-V Ubuntu install._
+In Hyper-V Manager choose "Quick Create" and then select "Ubuntu 18.04.3 LTS":
+
+![Hyper-V Quick Create Ubuntu 18.04.3 LTS](images/vm/Hyper-V_quick-create.png)
 
 #### Other Virtualization Software
 
@@ -52,7 +62,7 @@ Create a new virtual machine from the downloaded ISO image.
     ![Create a new Virtual Machine](images/vm/Fusion_create1_new-small.png "Create a new Virtual Machine")
 
 1. When using VMWare you can choose "Linux Easy Install" to automatically create a user account during installation.  
-  For this guide we are not using it to show the regular setup process applicable for installations with other virtualization software.
+  However, for this guide we are not using it. The reason is to show the regular setup process when installing Ubuntu with other virtualization products.
 
     ![Linux Easy Install](images/vm/Fusion_create2_easy_install-small.png)
 
@@ -103,16 +113,17 @@ Start the virtual machine to begin the installation process.
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install5-timezone-small.jpg)
 
-1. Set the user account information
+1. Set the user account information.  
+   If you wish you can choose "Log in automatically" if you use the VM solely for YIO development.
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install6-user-small.jpg)
 
-1. Finish the installation with 'Restart Now' and press Enter when asked to eject the installation medium.
+1. Finish the installation with 'Restart Now' and press Enter when asked to eject the installation medium. Otherwise the system won't restart!
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install7-complete-small.jpg)
 
 1. After system reboot you are greeted by the login screen.  
-   Select your account, enter your credentials defined in the setup process.
+   Select your account and enter your credentials defined in the setup process.
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install8-welcome-small.jpg)
 
@@ -172,14 +183,33 @@ TODO
 
 See [QT Creator IDE Setup](developer-qt_ide.md).
 
-## Build Crosscompile Toolchain
+## Build Cross Compile Toolchain
 
-This step is optional and only required if you want to cross-compile the YIO Remote software for the Raspberry Pi Zero.  
-The crosscompile toolchain can be used by Qt Creator to directly build the software and deploy the binaries to the device.
+This step is optional and only required if you want to cross-compile the YIO Remote software for the Raspberry Pi Zero. The crosscompile toolchain is also being used by Qt Creator to build and deploy the YIO Remote software to the RPi Zero device.  
+Without the cross compile toolchain you can still build and run the software on the Ubuntu Linux desktop but not on a Raspberry Pi.
+
+Since the [YIO remote-os project](https://github.com/YIO-Remote/remote-os) provides the cross compile toolchain and also builds the complete SD card image for the RPi Zero device, we need to set the custom parameter `SKIP_BUILD_IMAGE=y`. This will only build the toolchain and exclude the YIO Remote software (chicken-egg issue).
+
+Notes:
+
+- The most up-to-date version is in the dev branch.  
+  Frequent releases for the master branch are planned for the near future.
+- The `make` command will automatically initialize the buildroot Git submodule (`git submodule init && git submodule update`).
+- See [Setup Buildroot](developer-buildroot) topic for more information about using Buildroot for YIO Remote.
+
+Start toolchain build:
 
     cd $YIO_SRC/remote-os
     git checkout dev
     make SKIP_BUILD_IMAGE=y
+
+The build will take at least an hour or much longer on a slower system!  
+A successful build will end with the following messages:
+
+    ln -sf rootfs.ext2 /home/yio/projects/yio/remote-os/rpi0/output/images/rootfs.ext4
+    >>>   Executing post-image script /home/yio/projects/yio/remote-os/rpi0/post-image.sh
+    WARN: not building SD card image: disabled with SKIP_BUILD_IMAGE
+    yio@yio-development:~/projects/yio/remote-os$
 
 ## Install Qt Runtime and Qt Development Tools
 
