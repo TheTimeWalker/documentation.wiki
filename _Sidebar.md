@@ -47,6 +47,7 @@ Supported IR Extenders
 **Build Environment**  
 [Setup Qt IDE](developer-qt_ide)  
 [Setup PlatformIO IDE](developer-platformio_ide)  
+[Developer VM](developer-vm)  
 [Setup Buildroot](developer-buildroot)  
 
 **API**  

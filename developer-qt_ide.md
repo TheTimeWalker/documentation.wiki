@@ -1,6 +1,6 @@
 _This topic is currently being created and worked on!_
 
-Developing and running the YIO-Remote software doesn't require a physical YIO-Remote or a Raspberry Pi! The software also runs on Linux, macOS and Windows :-)
+The development of the YIO Remote software doesn't require a physical YIO Remote or a Raspberry Pi! The software also runs on Linux, macOS and Windows desktops :-) Of course certain low level functionality won't work, but otherwise it's fully functional including integrations. It's a great way to try out the software and developing new features without the crosscompile and device deployment overhead.
 
 The software of the remote is written in [Qt](https://www.qt.io/) C++ and [QML](https://doc.qt.io/qt-5.12/qtqml-index.html) with [Qt Creator](https://doc.qt.io/qtcreator/index.html).
 
@@ -11,12 +11,13 @@ The build environment consists of the following parts:
 
 # Requirements
 
-For desktop development only without cross compilation:
+For desktop development only (without cross compilation):
 
-- Supported Linux, macOS or Windows PC.
+- Supported Linux, macOS or Windows PC with admin / root privileges.
   - See [supported platforms](https://wiki.qt.io/Supported_Platforms).
   - At the moment the YIO remote software is actively developed on Linux, macOS and Windows.  
   Other platforms are neither tested nor currently supported in the qmake configuration. Please feel free to add other platforms!
+- Internet connection for the Qt installer and to download the YIO projects.
 - Recommended: Git client
 
 For Buildroot cross compilation:
@@ -27,9 +28,11 @@ For Buildroot cross compilation:
 - Fast CPU. More cores = quicker build times.
 - Internet connection: packages will be downloaded during the build.
 
+See [Developer VM Setup](developer-vm) on how to setup an Ubuntu Linux VM for development.
+
 # Installing Qt
 
-In order to get the code running on your machine you need to download and install the [Qt open source license edition](https://www.qt.io/download-qt-installer) for Windows, Mac or Linux.
+In order to get the code running on your machine you need to download and install the [Qt open source license edition](https://www.qt.io/download-qt-installer) for Windows, Mac or Linux. The YIO Remote software is written for Qt 5.12 which is the runtime on the RPi Zero. Therefore it's recommended to use the current 5.12.x release for development. Newer releases should work as long as no new features are being used.
 
 The required Qt components and other OS specific pre-requisits are listed below. The Developer and Designer Tools are preselected and are required if you want the Qt Creator IDE.
 
@@ -37,7 +40,7 @@ The required Qt components and other OS specific pre-requisits are listed below.
 
 ## Linux
 
-Please use the Qt installer and not a pre-packaged version which might be available in your distro.
+Please use the downloaded Qt installer and not an available version from your Linux distribution. This avoids confusion caused by different Qt versions and developer tools. Each version of a Linux distribution usually comes with a different Qt version. If you download and install Qt for yourself you can independently update the OS and the Qt environment.
 
 The core developers are using Ubuntu desktop x64 (18.04 and 19.10). Other distros should work as well as long as they are supported.
 
