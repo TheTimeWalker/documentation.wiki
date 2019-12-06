@@ -96,7 +96,8 @@ Start the virtual machine to begin the installation process.
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install4-install_type-small.jpg)
 
-1. Select timezone. With a network connection this is usually pre-selected to the correct location:
+1. Select timezone.  
+   With a network connection this is usually pre-selected to the correct location:
 
     ![Create a new Virtual Machine](images/vm/Ubuntu_install5-timezone-small.jpg)
 
@@ -125,3 +126,39 @@ The installation of the base Linux system is now finished! Next step is to insta
 ## Install Required Software
 
 _This topic is currently being created and worked on!_
+
+1. Common tools  
+   For remote access `openssh-server` and `screen` are installed. This is optional.  
+   The `nano` editor is a personal preference. Feel free to install your personal choice.
+
+        sudo apt install \
+            bzip2 \
+            git \
+            nano \
+            openssh-server \
+            rsync \
+            screen \
+            ssh \
+            tar \
+            unzip
+
+2. Build dependencies for YIO Remote software
+
+        sudo apt-get install \
+            libavahi-client-dev \
+            libgl1-mesa-dev
+
+3. Build tools  
+
+        sudo apt install \
+            build-essential \
+            g++ \
+            gettext \
+            libncurses5-dev \
+            libtool \
+            patch \
+            texinfo
+
+4. Optional: Docker
+
+TODO
