@@ -44,12 +44,22 @@ Please use the downloaded Qt installer and not an available version from your Li
 
 The core developers are using Ubuntu desktop x64 (18.04 and 19.10). Other distros should work as well as long as they are supported.
 
-Required Qt components:
+The downloaded Qt online installer might not have the file execute flags set. Open a terminal and execute:
+
+    chmod +x qt-unified-linux-*.run
+
+Start the Qt online installer and select where to install it:
+
+![Qt install directory](img/qt-setup-01-location.png)
+
+Selec the following Qt components from the latest 5.12.x release:
 
 - Desktop gcc 64-bit
 - Sources
 - Qt Virtual Keyboard
 - Qt Network Authorization
+
+![Qt components](img/qt-setup-02-components.png)
 
 ## macOS
 
