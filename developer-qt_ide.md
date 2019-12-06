@@ -50,7 +50,7 @@ The downloaded Qt online installer might not have the file execute flags set. Op
 
 Start the Qt online installer and select where to install it:
 
-![Qt install directory](img/qt-setup-01-location.png)
+![Qt install directory](images/qt/setup-01-location-small.png)
 
 Selec the following Qt components from the latest 5.12.x release:
 
@@ -59,7 +59,7 @@ Selec the following Qt components from the latest 5.12.x release:
 - Qt Virtual Keyboard
 - Qt Network Authorization
 
-![Qt components](img/qt-setup-02-components.png)
+![Qt components](images/qt/setup-02-components-small.jpg)
 
 ## macOS
 
