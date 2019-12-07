@@ -286,9 +286,9 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
     ![Generic Linux Device](images/qt/devices-add.png)
 
 1. In the connection page enter the following information:
-   1. Name: `YIO Remote`
-   2. Host name or IP address
-   3. Username: `yio`
+   - Name: `YIO Remote`
+   - Host name or IP address
+   - Username: `yio`
 
 1. In the Key Deployment page create a new key pair and deploy the public key to the device.
 
@@ -337,6 +337,7 @@ _TODO_
 For the remote console to be redirected to Qt Creator the run environment variable `QT_ASSUME_STDERR_HAS_CONSOLE` must be set to 1. Furthermore the screen parameters and touch driver settings should be set:
 
 | **Variable** | **Value** |
+|--------------|-----------|
 | QT_ASSUME_STDERR_HAS_CONSOLE | 1 |
 | QT_QPA_EGLFS_FORCE888 | 1 |
 | QT_QPA_EGLFS_PHYSICAL_WIDTH | 46 |
