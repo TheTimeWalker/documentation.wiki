@@ -1,15 +1,15 @@
-_This topic is currently being created and worked on!_
+# Qt Creator Setup Guide
 
-The development of the YIO Remote software doesn't require a physical YIO Remote or a Raspberry Pi! The software also runs on Linux, macOS and Windows desktops :-) Of course certain low level functionality won't work, but otherwise it's fully functional including integrations. It's a great way to try out the software and developing new features without the crosscompile and device deployment overhead.
+The development of the YIO Remote software doesn't require a physical YIO Remote or a Raspberry Pi! The software also runs on Linux, macOS and Windows desktops :-) Of course certain low-level functionality won't work, but otherwise it's fully functional including integrations. It's an easy and fast way to try out the software and developing new features without the cross compile and device deployment round trip overhead.
 
-The software of the remote is written in [Qt](https://www.qt.io/) C++ and [QML](https://doc.qt.io/qt-5.12/qtqml-index.html) with [Qt Creator](https://doc.qt.io/qtcreator/index.html).
+The software of the remote is written in [Qt](https://www.qt.io/) C++ and the user interface in [QML](https://doc.qt.io/qt-5.12/qtqml-index.html) with [Qt Creator](https://doc.qt.io/qtcreator/index.html).
 
 The build environment consists of the following parts:
 
 - [Qt Open Source Edition](https://www.qt.io/download-qt-installer): runtime and developer tools.
 - [Buildroot](https://buildroot.org/) for creating the Raspberry Pi SD card image. See [Buildroot Setup](developer-buildroot).
 
-# Requirements
+## Requirements
 
 For desktop development only (without cross compilation):
 
@@ -30,17 +30,17 @@ For Buildroot cross compilation:
 
 See [Developer VM Setup](developer-vm) on how to setup an Ubuntu Linux VM for development.
 
-# Installing Qt
+## Installing Qt
 
-In order to get the code running on your machine you need to download and install the [Qt open source license edition](https://www.qt.io/download-qt-installer) for Windows, Mac or Linux. The YIO Remote software is written for Qt 5.12 which is the runtime on the RPi Zero. Therefore it's recommended to use the current 5.12.x release for development. Newer releases should work as long as no new features are being used.
+In order to get the code running on your machine you need to download and install the [Qt open source license edition](https://www.qt.io/download-qt-installer) for Windows, Mac or Linux. The YIO Remote software is written for Qt 5.12 which is the runtime on the RPi Zero. Therefore, it's recommended to use the current 5.12.x release for development. Newer releases should work as long as no new features are being used.
 
 The required Qt components and other OS specific pre-requisits are listed below. The Developer and Designer Tools are preselected and are required if you want the Qt Creator IDE.
 
 > In case you need to add, remove or change components post-install, start the _MaintenanceTool_ application in the root of the Install directory (C:\Qt or ~/Qt by default).
 
-## Linux
+### Linux
 
-Please use the downloaded Qt installer and not an available version from your Linux distribution. This avoids confusion caused by different Qt versions and developer tools. Each version of a Linux distribution usually comes with a different Qt version. If you download and install Qt for yourself you can independently update the OS and the Qt environment.
+Please use the downloaded Qt installer and not an available version from your Linux distribution. This avoids confusion caused by different Qt versions and developer tools. Each version of a Linux distribution usually comes with a different Qt version. If you download and install Qt for yourself, you can independently update the OS and the Qt environment.
 
 The core developers are using Ubuntu desktop x64 (18.04 and 19.10). Other distros should work as well as long as they are supported.
 
@@ -52,7 +52,7 @@ Start the Qt online installer and select where to install it:
 
 ![Qt install directory](images/qt/setup-01-location-small.png)
 
-Selec the following Qt components from the latest 5.12.x release:
+Selec the following Qt components from the latest 5.12.x LTS release:
 
 - Desktop gcc 64-bit
 - Sources
@@ -61,7 +61,7 @@ Selec the following Qt components from the latest 5.12.x release:
 
 ![Qt components](images/qt/setup-02-components-small.jpg)
 
-## macOS
+### macOS
 
 XCode is required and must be installed to use Qt Creator on macOS. It should be launched at least once to complete initialization and to install the command line developer tools.
 
@@ -75,7 +75,7 @@ Required Qt components:
 The configuration of a Raspberry Pi cross compilation toolchain with Buildroot has been abandoned. It seems possible but very complicated. Please contact us if you have a working solution!  
 Use the Docker image for cross compilation and image creation. See [Setup Buildroot](developer-buildroot).
 
-## Windows 10
+### Windows 10
 
 Required Qt components:
 
@@ -88,11 +88,11 @@ Required Qt components:
 The configuration of a Raspberry Pi cross compilation toolchain with Buildroot has not been looked at. Please contact us if you have a working solution!  
 Use the Docker image for cross compilation and image creation. See [Setup Buildroot](developer-buildroot).
 
-# Qt Creator IDE
+## Qt Creator IDE
 
-## Project Organization and Checkout
+### Project Organization and Checkout
 
-The YIO software is devided into multiple modules. Each module has its own Git repository:
+The YIO software is divided into multiple modules. Each module has its own Git repository:
 
 - remote-os contains the custom Linux build for Raspberry Pi Zero
 - remote-software contains the main remote application software
@@ -110,6 +110,7 @@ Checkout projects:
     git clone https://github.com/YIO-Remote/remote-os.git
     git clone https://github.com/YIO-Remote/remote-software.git
     git clone https://github.com/YIO-Remote/integration.dock.git
+    # checkout optional integration plugins
     git clone https://github.com/YIO-Remote/integration.home-assistant.git
     git clone https://github.com/YIO-Remote/integration.homey.git
     git clone https://github.com/YIO-Remote/integration.openweather.git
@@ -134,17 +135,79 @@ The folder structure should look like this now:
 
 ![Project folder structure](images/vm/proj_checkout-small.png)
 
-## qmake Environment Variables
+### qmake Environment Variables
 
 The following environment variables are optional but highly recommended to define in your user account:
 
-- YIO_SRC: defines the root directory of the YIO projects
-- YIO_BIN: defines the output directory of the binary builds
+| **Variable**    | **Description**  |
+|-----------------|------------------|
+| `YIO_SRC`       | defines the root directory of the YIO projects    |
+| `YIO_BIN`       | defines the output directory of the binary builds |
 
-TODO Buildroot variables
+If these variables are not defined qmake will issue warnings, that the default location will be used:
 
-## Qt Creator Configuration
+![YIO variables not defined warning](images/qt/qt_YIO_SRC_BIN_not_defined.png)
 
-_TODO_
+### Cross-Compilation Configuration
 
-The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm.md).
+> The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm.md) topic.
+
+### Importing YIO Projects
+
+1. Select Welcome, Projects and click _Open Project_.  
+   Or through the main menu: File, Open File or Project...
+
+    ![Import Projects](images/qt/qt-projects.png)
+
+2. In the file dialog open the Qt project file from the remote-software project:  
+   `$YIO_SRC/remote-software/remote.pro`
+
+3. Check the Desktop Qt Kit in the right-hand panel to associate the project with a particular kit.  
+   > If you have defined a cross compilation kit you can select both to easily switch between local desktop development and Raspberry Pi cross compilation & remote deployment and execution. See [Developer VM Setup](developer-vm.md) about how to configure cross compilation on Linux.
+
+   1. **Optional:** Now would be a good time to change the shadow build output directories.  
+      See next section for details.
+       - Select the kit(s) in the right-hand panel underneath 'Configure Project'.  
+         Do not select a kit in the left-hand list underneath 'Build & Run'! Otherwise you won't be able to easily set all directories at once.
+       - Set the directories to the project's subdirectory ./build
+
+   2. **Important:** Click 'Configure Project' otherwise the changes are not saved.
+
+    ![Qt import remote-software](images/qt/qt-project-import-remote.png)
+
+4. Repeat for integration.dock (required) and all optional integration plugin projects.
+
+    ![Qt import integration.dock](images/qt/qt-project-import-dock.png)
+    ![Qt import integration.home-assistant](images/qt/qt-project-import-ha.png)
+
+### Configure Shadow Build Directory
+
+To keep the project structure clean it's recommended to change the default shadow build directory for all build configurations (build, profile, release) in all projects.
+
+- By default, Qt Creator creates a separate build directory for each build configuration at the same level as the project directory. I.e. in $YIO_SRC.
+- This will create 3 additional output directories in $YIO_SRC per project!  
+  - Or even up to 6 additional directories if cross compilation is used.
+  - With a few integration projectes this suddenly leads to over 20 directories.
+  - _Quite messy, isn't it?_
+
+![Qt default build output](images/qt/qt-default-build-output.png)
+
+#### [Optional] Change the Shadow Build Output Directory
+
+> Set the shadow build directory for all build configurations (build, profile, release) in all projects to: `$PROJECT_DIR/build`
+
+$PROJECT_DIR is the main directory of the Qt project (remote-software, integration.dock, etc).
+
+- The YIO projects are setup to output intermediate build artefacts (object files, generated moc and qrc files) in a subdirectory of the project called `./build` and the final binaries in `$YIO_BIN`.  
+Different Qt kits and build types are still separated in subdirectories.
+- Example for the remote-software project:  
+  For debug, profile and release set build directory to: `/home/yio/projects/yio/remote-software/build`
+
+![Qt Shadow Build Output](images/qt/qt-project-shadow-build.png)
+
+Yes, that's correct: the same directory for debug, profile and release builds **per project**.  
+Reason: The Qt shadow build directory is only being used for the generated qml source code. The compiled debug or release artefacts are stored in a different directory, set by qmake. (See [remote-software/qmake-destination-path.pri](https://github.com/YIO-Remote/remote-software/blob/master/qmake-destination-path.pri) and [remote-software/qmake-target-platform.pri](https://github.com/YIO-Remote/remote-software/blob/master/qmake-target-platform.pri) which are included in all Qt .pro project files).
+
+The result is a clean project structure:
+
+![Qt build output](images/qt/qt-project-structure.png)
