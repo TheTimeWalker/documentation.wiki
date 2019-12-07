@@ -1,5 +1,22 @@
 # Qt Creator Setup Guide
 
+Content:
+
+- [Qt Creator Setup Guide](#qt-creator-setup-guide)
+  - [Requirements](#requirements)
+  - [Installing Qt](#installing-qt)
+    - [Linux](#linux)
+    - [macOS](#macos)
+    - [Windows 10](#windows-10)
+  - [Project Organization and Checkout](#project-organization-and-checkout)
+  - [qmake Environment Variables](#qmake-environment-variables)
+  - [Cross-Compilation Configuration](#cross-compilation-configuration)
+  - [Importing YIO Projects](#importing-yio-projects)
+  - [Configure Shadow Build Directory](#configure-shadow-build-directory)
+    - [[Optional] Change the Shadow Build Output Directory](#optional-change-the-shadow-build-output-directory)
+  - [Building Projects](#building-projects)
+  - [Running the YIO Remote software](#running-the-yio-remote-software)
+
 The development of the YIO Remote software doesn't require a physical YIO Remote or a Raspberry Pi! The software also runs on Linux, macOS and Windows desktops :-) Of course certain low-level functionality won't work, but otherwise it's fully functional including integrations. It's an easy and fast way to try out the software and developing new features without the cross compile and device deployment round trip overhead.
 
 The software of the remote is written in [Qt](https://www.qt.io/) C++ and the user interface in [QML](https://doc.qt.io/qt-5.12/qtqml-index.html) with [Qt Creator](https://doc.qt.io/qtcreator/index.html).
@@ -88,9 +105,7 @@ Required Qt components:
 The configuration of a Raspberry Pi cross compilation toolchain with Buildroot has not been looked at. Please contact us if you have a working solution!  
 Use the Docker image for cross compilation and image creation. See [Setup Buildroot](developer-buildroot).
 
-## Qt Creator IDE
-
-### Project Organization and Checkout
+## Project Organization and Checkout
 
 The YIO software is divided into multiple modules. Each module has its own Git repository:
 
@@ -135,7 +150,7 @@ The folder structure should look like this now:
 
 ![Project folder structure](images/vm/proj_checkout-small.png)
 
-### qmake Environment Variables
+## qmake Environment Variables
 
 The following environment variables are optional but highly recommended to define in your user account:
 
@@ -148,11 +163,11 @@ If these variables are not defined qmake will issue warnings, that the default l
 
 ![YIO variables not defined warning](images/qt/qt_YIO_SRC_BIN_not_defined.png)
 
-### Cross-Compilation Configuration
+## Cross-Compilation Configuration
 
 > The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm.md) topic.
 
-### Importing YIO Projects
+## Importing YIO Projects
 
 1. Select Welcome, Projects and click _Open Project_.  
    Or through the main menu: File, Open File or Project...
@@ -180,7 +195,7 @@ If these variables are not defined qmake will issue warnings, that the default l
     ![Qt import integration.dock](images/qt/qt-project-import-dock.png)
     ![Qt import integration.home-assistant](images/qt/qt-project-import-ha.png)
 
-### Configure Shadow Build Directory
+## Configure Shadow Build Directory
 
 To keep the project structure clean it's recommended to change the default shadow build directory for all build configurations (build, profile, release) in all projects.
 
@@ -192,7 +207,7 @@ To keep the project structure clean it's recommended to change the default shado
 
 ![Qt default build output](images/qt/qt-default-build-output.png)
 
-#### [Optional] Change the Shadow Build Output Directory
+### [Optional] Change the Shadow Build Output Directory
 
 > Set the shadow build directory for all build configurations (build, profile, release) in all projects to: `$PROJECT_DIR/build`
 
@@ -211,3 +226,29 @@ Reason: The Qt shadow build directory is only being used for the generated qml s
 The result is a clean project structure:
 
 ![Qt build output](images/qt/qt-project-structure.png)
+
+## Building Projects
+
+- Integration plugins must be built individually and are not automatically being built with the remote-software.
+- Make sure you select the same build type - debug or release - for all projects.
+
+Building the integration plugins and the remote-software project:
+
+1. Select the build target in the left panel:
+
+    ![Build target integration.dock](images/qt/qt-select-build-target-dock.png)
+
+1. Click the hammer icon at the bottom left.
+1. Check the issues panel for build errors and warnings (Alt+1).
+1. Repeat for all projects.
+
+## Running the YIO Remote software
+
+1. Make sure integration.dock and and any optional integration plugins are built without errors.
+2. Configure `remote-software/config.json` for your integration plugins.
+3. Make the remote project the default project.  
+   Right click on the _remote_ project in the projects tree view.
+4. Click the green play button, or right click on the remote project and select _Run_.
+5. The application starts and can be controlled with the mouse:
+
+    ![YIO app](images/qt/yio-app.png)
