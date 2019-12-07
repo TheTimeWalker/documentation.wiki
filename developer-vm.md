@@ -339,13 +339,16 @@ Now all the individual pieces are defined and a RPi Qt kit can be configured:
    - Compiler: select the previously defined cross compilers.
       - C: `RPi GCC`
       - C++: `RPi g++`  
+   - Environment: add environment variable:  
+     `QT_LINGUIST_DIR=/home/yio/Qt/5.12.6/gcc_64/bin`  
+     Reason: The cross-compiler toolchain doesn't contain the Qt linguist tools. But we can simply use the tools from the desktop kit. See topic [Qt IDE: qmake Environment Variables](developer-qt_ide.md#qmake-environment-variables).
    - Debugger: select the previously defined debugger: `RPi debugger`
    - Qt version: select the previously defined version: `Qt 5.12.4 (host)`
    - Qt mkspec is not required, leave empty.
    - CMake Tool is not required, leave empty.
 1. Click Ok to save the new RPi kit.
 
-![RPi Crosscompile Kit](images/qt/kit-rpi-crosscompile.png)
+![RPi Crosscompile Kit](images/qt/kit-rpi-crosscompile-env.png)
 
 ### Device Deployment
 
