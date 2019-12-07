@@ -145,12 +145,6 @@ TODO Buildroot variables
 
 ## Qt Creator Configuration
 
-TODO
+_TODO_
 
-### Cross Compilation for RPi Zero
-
-#### Define Build Kit
-
-#### Device Deployment
-
-#### Remote Debugging
+The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm.md).

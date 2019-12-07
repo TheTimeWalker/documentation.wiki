@@ -166,6 +166,7 @@ _This topic is currently being created and worked on!_
         sudo apt install \
             build-essential \
             g++ \
+            gdb-multiarch \
             gettext \
             libncurses5-dev \
             libtool \
@@ -214,3 +215,136 @@ A successful build will end with the following messages:
 ## Install Qt Runtime and Qt Development Tools
 
 See [QT Creator IDE Setup](developer-qt_ide.md).
+
+## Qt Creator Configuration for Raspberry Pi
+
+After building the cross compilation toolchain with Buildroot it can be used in Qt Creator to define a new device target. In our case the RPi Zero.
+
+The required configuration is done through the Options dialog in Qt Creator: Tools, Options... from the main menu.
+
+![Qt Options Dialog](images/qt/qt-options.png)
+
+After installation there's a default Qt kit defined for the current desktop. A kit is a platform definition for a specific device including Qt version, compiler and debugger.  
+First we need to add the specific Qt build, cross-compiler and debugger information before defining a new kit for RPi Zero.
+
+### Add Raspberry Pi Qt build
+
+1. Select _Kits_ in the Options dialog list.
+1. Select _Qt Versions_ tab.
+1. Click _Add..._
+1. Select the qmake executable in the RPi Buildroot build:  
+   `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/qmake`
+1. Click _Apply_.
+
+![RPi Qt build](images/qt/kit-rpi-qt-version.png)
+
+### Configure Cross-Compilers
+
+1. Select _Kits_ in the Options dialog list.
+1. Select _Compilers_ tab.
+
+    ![Kits: Compilers](images/qt/kit-compilers.png)
+
+1. Define C compiler: click _Add_ and select GCC -> C.
+   1. Name: `RPi GCC`
+   2. Compiler path:  
+      `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/arm-buildroot-linux-gnueabihf-gcc`
+   3. The ABI will be set automatically: arm-linux-generic-elf-32bit.
+   4. Click _Apply_.
+
+    ![RPi C Compiler](images/qt/kit-rpi-c-compiler.png)
+
+1. Define C++ compiler: click _Add_ and select GCC -> C
+   1. Name: `RPi g++`
+   2. Compiler path:  
+      `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/arm-buildroot-linux-gnueabihf-g++`
+   3. The ABI will be set automatically: arm-linux-generic-elf-32bit.
+   4. Click _Apply_.
+
+    ![RPi C++ Compiler](images/qt/kit-rpi-cpp-compiler.png)
+
+### Configure Debugger
+
+1. Select _Kits_ in the Options dialog list.
+1. Select _Debuggers_ tab.
+1. Click _Add_ and enter the following information:
+   1. Name: `RPi debugger`
+   2. Path: `/usr/bin/gdb-multiarch`
+   3. Click _Apply_.
+
+    ![RPi Debugger](images/qt/kit-rpi-debugger.png)
+
+### Define RPi Zero as new Device
+
+1. Select _Devices_ in the Options dialog list.
+
+    ![Qt Devices](images/qt/qt-devices.png)
+
+1. Click _Add..._
+1. In the dialog box select _Generic Linux Device_ and click _Start Wizard_.
+
+    ![Generic Linux Device](images/qt/devices-add.png)
+
+1. In the connection page enter the following information:
+   1. Name: `YIO Remote`
+   2. Host name or IP address
+   3. Username: `yio`
+
+1. In the Key Deployment page create a new key pair and deploy the public key to the device.
+
+    ![Create Key Pair](images/qt/device-create-keypair.png)
+
+    ![Key Deployment succesful](images/qt/device-key-deployment-success.png)
+
+1. Finish the wizard.
+1. A device test will be run.  
+   For a successful test the device needs at least a sftp service or rsync.
+
+    ![Device Test](images/qt/device-test.png)
+
+1. Close the device test dialog and click _Apply_ in the devices tab.
+
+    ![YIO Remote device](images/qt/device-yio-remote.png)
+
+### Create a Qt Kit with Cross-Compiler Toolchain
+
+Now all the individual pieces are defined and a RPi Qt kit can be configured:
+
+1. Select _Kits_ in the Options dialog list.
+1. Select _Kits_ tab.
+1. Click the _Add_ button.
+1. Enter the following information for the new RPi kit:
+   - Name: `RPi Crosscompile`
+   - Device Type: `Generic Linux Device`
+   - Device: select the previously defined `YIO Remote` device.
+   - Sysroot: select the output target of the Buildroot build.  
+      `/home/yio/projects/yio/remote-os/rpi0/output/target`
+   - Compiler: select the previously defined cross compilers.
+      - C: `RPi GCC`
+      - C++: `RPi g++`  
+   - Debugger: select the previously defined debugger: `RPi debugger`
+   - Qt version: select the previously defined version: `Qt 5.12.4 (host)`
+   - Qt mkspec is not required, leave empty.
+   - CMake Tool is not required, leave empty.
+1. Click Ok to save the new RPi kit.
+
+![RPi Crosscompile Kit](images/qt/kit-rpi-crosscompile.png)
+
+### Device Deployment
+
+_TODO_
+
+For the remote console to be redirected to Qt Creator the run environment variable `QT_ASSUME_STDERR_HAS_CONSOLE` must be set to 1. Furthermore the screen parameters and touch driver settings should be set:
+
+| **Variable** | **Value** |
+| QT_ASSUME_STDERR_HAS_CONSOLE | 1 |
+| QT_QPA_EGLFS_FORCE888 | 1 |
+| QT_QPA_EGLFS_PHYSICAL_WIDTH | 46 |
+| QT_QPA_EGLFS_PHYSICAL_HEIGHT | 76 |
+| QT_QPA_EVDEV_TOUCHSCREEN_PARAMETERS | /dev/input/event0:rotate=90:invertx |
+
+![Run Environment](images/qt/rpi-run-environment.png)
+
+### Remote Debugging
+
+_TODO_
