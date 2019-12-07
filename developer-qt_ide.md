@@ -154,14 +154,19 @@ The folder structure should look like this now:
 
 The following environment variables are optional but highly recommended to define in your user account:
 
-| **Variable**    | **Description**  |
-|-----------------|------------------|
-| `YIO_SRC`       | defines the root directory of the YIO projects    |
-| `YIO_BIN`       | defines the output directory of the binary builds |
+| **Variable**      | **Description**  |
+|-------------------|------------------|
+| `YIO_SRC`         | Defines the root directory of the YIO projects.    |
+| `YIO_BIN`         | Defines the output directory of the binary builds. |
+| `QT_LINGUIST_DIR` | Optional: defines the directory where the `lupdate` and `lrelease` Qt Linguist tools are located. Required if auto-detection fails in qmake. |
 
-If these variables are not defined qmake will issue warnings, that the default location will be used:
+If the YIO_### variables are not defined qmake will issue warnings, that the default location will be used:
 
 ![YIO variables not defined warning](images/qt/qt_YIO_SRC_BIN_not_defined.png)
+
+`QT_LINGUIST_DIR` variable is required to set if the build issues following warning:
+
+    Project WARNING: Qt linguist cmd line tools lupdate / lrelease not found: translations will NOT be compiled and build will most likely fail due to missing .qm files!
 
 ## Cross-Compilation Configuration
 

@@ -1,6 +1,6 @@
 # Ubuntu Developer VM
 
-This guide describes the setup of a Ubuntu VM for the complete YIO Remote development.  
+This guide describes the setup of an Ubuntu VM for the complete YIO Remote development.  
 The development VM supports:
 
 - Building, running and debugging the YIO Remote software on the Linux desktop.
@@ -37,7 +37,7 @@ Other virtualization software will work too of course. We just list what we are 
 ### Download Ubuntu
 
 The minimal recommended Ubuntu version is 18.04 LTS.  
-Versions 19.04 and 19.10 have been tested as well. If you want long term support without the latest features and software versions then choose the LTS version.
+Versions 19.04 and 19.10 have been tested as well. If you want long term support without the latest features and software versions, then choose the LTS version.
 
 #### Windows Hyper-V
 
@@ -138,8 +138,6 @@ The installation of the base Linux system is now finished! Next step is to insta
 
 ## Install Required Software
 
-_This topic is currently being created and worked on!_
-
 1. Common tools  
    For remote access `openssh-server` and `screen` are installed. This is optional.  
    The `nano` editor is a personal preference. Feel free to install your personal choice.
@@ -180,9 +178,7 @@ TODO
 
 ## Checkout YIO Remote Project Repositories
 
-TODO
-
-See [QT Creator IDE Setup](developer-qt_ide.md).
+See [QT Creator IDE Setup: Project Organization and Checkout](developer-qt_ide.md#project-organization-and-checkout).
 
 ## Build Cross Compile Toolchain
 
@@ -218,7 +214,7 @@ See [QT Creator IDE Setup](developer-qt_ide.md).
 
 ## Qt Creator Configuration for Raspberry Pi
 
-After building the cross compilation toolchain with Buildroot it can be used in Qt Creator to define a new device target. In our case the RPi Zero.
+After building the cross-compilation toolchain with Buildroot it can be used in Qt Creator to define a new device target. In our case the RPi Zero.
 
 The required configuration is done through the Options dialog in Qt Creator: Tools, Options... from the main menu.
 
@@ -332,9 +328,11 @@ Now all the individual pieces are defined and a RPi Qt kit can be configured:
 
 ### Device Deployment
 
-_TODO_
+The required files for remote deployment are defined in the remote.pro project file and cannot be changed in the Qt Creator project settings dialog. They are only shown in Run Settings, Deployment:
 
-For the remote console to be redirected to Qt Creator the run environment variable `QT_ASSUME_STDERR_HAS_CONSOLE` must be set to 1. Furthermore the screen parameters and touch driver settings should be set:
+![Qt Device Deployment](images/qt/qt-device-deployment.png)
+
+For the remote console to be redirected to Qt Creator the run environment variable `QT_ASSUME_STDERR_HAS_CONSOLE` must be set to 1. Furthermore, the screen parameters and touch driver settings must be set:
 
 | **Variable** | **Value** |
 |--------------|-----------|
@@ -344,8 +342,16 @@ For the remote console to be redirected to Qt Creator the run environment variab
 | QT_QPA_EGLFS_PHYSICAL_HEIGHT | 76 |
 | QT_QPA_EVDEV_TOUCHSCREEN_PARAMETERS | /dev/input/event0:rotate=90:invertx |
 
+Select Projects, Click on Run in the 'RPi Crosscompile' kit and define above variables in the Run Environment:
+
 ![Run Environment](images/qt/rpi-run-environment.png)
+
+To deploy and run on the RPi device select the RPi cross-compile run target:
+
+![Deploy to Remote Linux Host](images/qt/qt-deploy-remote-linux.png)
 
 ### Remote Debugging
 
-_TODO_
+The gdb server must be available on the remote device for remote debugging.
+
+_TODO: include gdb server in remote-os build_
