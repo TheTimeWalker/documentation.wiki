@@ -10,6 +10,6 @@ On the remote under settings you'l find it's hostname and IP-address. you can us
 
 Use the folowing credentials:
 
-**user:** root
+**user:** _root_
 
-**pass:** yioremote
+**pass:** _yioremote_
