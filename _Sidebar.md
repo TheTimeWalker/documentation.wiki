@@ -56,6 +56,7 @@ Supported IR Extenders
 [Remote API](developer-API#yio-remote-api)  
 
 **Generic**  
+[SSH/SCP](Access-ssh-scp)
 [Architecture](developer-architecture)  
 Coding Style  
 [Configuration File](developer-config-json)  
