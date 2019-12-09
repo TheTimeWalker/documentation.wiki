@@ -9,10 +9,12 @@ This Wiki will provide all documentation regarding usage, hardware, software, fe
 ## Available Integrations
 
 YIO interacts with other systems and devices by using a modular integration system. A integration allows YIO to support connected devices per integration. The list below shows supported integrations.
+
 - [ ] not yet supported, but planned
 - [x] support available  
 
 **Integrations:**
+
 - [ ] Domoticz
 - [x] Home Assistant (main)
 - [x] Homey (main)
@@ -26,7 +28,6 @@ Markings behind Integrations are used to show the following:
 **(main)** - Integration used by YIO Team developers to enhance the support YIO provides. These are most likely ahead of other integrations when it comes to support of new entities.  
 **(mandatory)** - Integration that is required to be available to make a great user experience.  
 
-
 ## Entities
 
 Entities are the supported device types with YIO, The following entities are currently supported by YIO. New entities are being introduced with new YIO updates. The list below shows supported entities, be sure to check the integration documentation for the supported entities by a integration.
@@ -35,8 +36,13 @@ Entities are the supported device types with YIO, The following entities are cur
 - [x] support available  
 
 **Entities:**
+
 - [x] Blinds
 - [x] Lights
 - [x] Media players
 - [ ] Heating
-- [ ] PVR / TV  
+- [ ] PVR / TV
+
+## Development
+
+See the [development index page](development) for a list of topics about the YIO Remote development.

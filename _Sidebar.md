@@ -44,6 +44,8 @@ Supported IR Extenders
 
 ## Developers
 
+[Development Overview](development)  
+
 **Build Environment**  
 [Setup Qt IDE](developer-qt_ide)  
 [Setup PlatformIO IDE](developer-platformio_ide)  
@@ -56,7 +58,7 @@ Supported IR Extenders
 [Remote API](developer-API#yio-remote-api)  
 
 **Generic**  
-[SSH/SCP](Access-ssh-scp)      
+[SSH/SCP](Access-ssh-scp)  
 [Architecture](developer-architecture)  
 Coding Style  
 [Configuration File](developer-config-json)  
