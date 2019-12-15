@@ -1,3 +1,9 @@
 # Spotify integration
 
-YIO directly supports [Spotify Connect](https://www.spotify.com/uk/connect/) so you will be able to stream your music to all Spotify Connect enabled devices.
+YIO directly supports [Spotify](https://www.spotify.com) so you will be able to stream your music to all Spotify Connect enabled devices.
+
+## Requirements
+In order to use the Spotify integration, you need to have a Spotify Premium account.
+
+## Installation
+Coming soon.
