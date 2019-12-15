@@ -62,7 +62,7 @@ Supported IR Extenders
 [Architecture](developer-architecture)  
 Coding Style  
 [Configuration File](developer-config-json)  
-[Developing Integrations](developer-integrations)
+[Developing Integrations](developer-integrations)  
 [Entity Types](developer-entity-types)  
 [Logging](Logging)  
 Pull Requests  
