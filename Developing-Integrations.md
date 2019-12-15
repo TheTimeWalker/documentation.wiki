@@ -1,0 +1,1 @@
+Integrations are the interface between YIO-remote and the outside world.
