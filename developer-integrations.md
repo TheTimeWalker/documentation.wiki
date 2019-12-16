@@ -1,34 +1,6 @@
 Integrations are the interface between YIO-remote and the outside world.
 Using the "smarthome - typical" openHAB integration as example the necessary pieces of an integration are explained.
 
-The **create** functions creates the integration instances, calls their **setup** function and emits **createDone** with information about all instances.
-
-Sample : 
-
-    void OpenHABPlugin::create(const QVariantMap &config, QObject *entities, QObject *notifications, QObject *api, QObject *configObj)
-    {
-        QMap<QObject *, QVariant>   returnData;
-        QVariantList                data;
-
-        for (QVariantMap::const_iterator iter = config.begin(); iter != config.end(); ++iter) {
-            if (iter.key() == "data") {
-                data = iter.value().toList();
-                break;
-            }
-        }
-        for (int i = 0; i < data.length(); i++)
-        {
-            OpenHAB* openhab = new OpenHAB(_log, this);
-            openhab->setup(data[i].toMap(), entities, notifications, api, configObj);
-            QVariantMap d = data[i].toMap();
-            d.insert("type", config.value("type").toString());
-            returnData.insert(openhab, d);
-        }
-        if (data.length() > 0)
-            emit createDone(returnData);
-    }
-  
-
 ## The plugin class - instance factory
  The plugin class is used to setup an integration. Its **create** function is used to create one or more integration instances. An integration should used categorized logging, which can be controlled from outside to adjust the log levels using **setLogEnabled** function. A reference of the *_log* object must be propagated to the integration instances. 
 The category name must be equal to the name of the plugin.
@@ -66,6 +38,34 @@ Sample :
         QLoggingCategory    _log;
     };
 
+The **create** functions creates the integration instances, calls their **setup** function and emits **createDone** with information about all instances.
+
+Sample : 
+
+    void OpenHABPlugin::create(const QVariantMap &config, QObject *entities, QObject *notifications, QObject *api, QObject *configObj)
+    {
+        QMap<QObject *, QVariant>   returnData;
+        QVariantList                data;
+
+        for (QVariantMap::const_iterator iter = config.begin(); iter != config.end(); ++iter) {
+            if (iter.key() == "data") {
+                data = iter.value().toList();
+                break;
+            }
+        }
+        for (int i = 0; i < data.length(); i++)
+        {
+            OpenHAB* openhab = new OpenHAB(_log, this);
+            openhab->setup(data[i].toMap(), entities, notifications, api, configObj);
+            QVariantMap d = data[i].toMap();
+            d.insert("type", config.value("type").toString());
+            returnData.insert(openhab, d);
+        }
+        if (data.length() > 0)
+            emit createDone(returnData);
+    }
+
+
 ## The integration instance class
 
 The integration instance class must derive from the **Integration class**. It provides some features common for all integrations:
@@ -81,7 +81,7 @@ The integration instance class must derive from the **Integration class**. It pr
     * **leaveStandby** (overriden if required)
     * **sendCommand** gets the commands (must be overriden)
 * **setup** function, must be called by integrations setup function
-* **setState** function indicates change of connection state, must be called by the integration instance.
+* **setState** function indicates change of connection state, must be called by the integration instance. It implicitelly set the "connected" state of every entity belonging to the integration.
 
 Sample : 
 
@@ -90,6 +90,8 @@ Sample :
         Integration::setup (config, entities);
 
 The function **connect** is called at startup and when Wifi connection is reestablished. **disconnect** is called before WiFi is turned off. **enterStandby** and **leaveStandby** are called when the standby mode changes. Especially for polling integrations we recommend to adjust the polling interval when the YIO remote is standby to save power. 
+
+A really smart integration should check, if it gets information for every entity belonging to it. If not, this entity should be set to **not connected**. 
 
 ## Performance Considerations
 
