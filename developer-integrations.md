@@ -1,8 +1,47 @@
 Integrations are the interface between YIO-remote and the outside world.
 Using the "smarthome - typical" openHAB integration as example the necessary pieces of an integration are explained.
 
+The **create** functions creates the integration instances, calls their **setup** function and emits **createDone** with information about all instances.
+
+Sample : 
+
+    void OpenHABPlugin::create(const QVariantMap &config, QObject *entities, QObject *notifications, QObject *api, QObject *configObj)
+    {
+        QMap<QObject *, QVariant>   returnData;
+        QVariantList                data;
+
+        for (QVariantMap::const_iterator iter = config.begin(); iter != config.end(); ++iter) {
+            if (iter.key() == "data") {
+                data = iter.value().toList();
+                break;
+            }
+        }
+        for (int i = 0; i < data.length(); i++)
+        {
+            OpenHAB* openhab = new OpenHAB(_log, this);
+            openhab->setup(data[i].toMap(), entities, notifications, api, configObj);
+            QVariantMap d = data[i].toMap();
+            d.insert("type", config.value("type").toString());
+            returnData.insert(openhab, d);
+        }
+        if (data.length() > 0)
+            emit createDone(returnData);
+    }
+  
+
 ## The plugin class - instance factory
- The plugin class is used to setup an integration. Its **create** function is used to create one or more integration instances. An integration should support categorized logging, which can be controlled from outside to adjust the log levels using **setLogEnabled** function. A reference of the *_log* object must be propagated to the integration instances.
+ The plugin class is used to setup an integration. Its **create** function is used to create one or more integration instances. An integration should used categorized logging, which can be controlled from outside to adjust the log levels using **setLogEnabled** function. A reference of the *_log* object must be propagated to the integration instances. 
+The category name must be equal to the name of the plugin.
+
+**Create** function parameters : 
+
+* **config** the configuration parameters of the integration
+* **entities** all entities (cast to **EntitiesInterface**)  
+* **notifications** (cast to **NotificationsInterface**)  
+* **api** (cast to **YioAPIInterface**)  
+* **configObj** whole config.json (cast to **ConfigInterface**)  
+
+Sample :
 
     class OpenHABPlugin : public PluginInterface
     {
@@ -26,3 +65,30 @@ Using the "smarthome - typical" openHAB integration as example the necessary pie
     private:
         QLoggingCategory    _log;
     };
+
+## The integration instance class
+
+The integration instance class must derive from the **Integration class**. It provides some features common for all integrations:
+
+* Properties
+    * **state** (CONNECTED, CONNECTING, DISCONNECTED) must be set by the integration calling **setState**. This function implicetly sets the **connected** state of all entities of the integration.
+    * **integrationId** and **friendlyName**, both are set by the Integration::setup function which **must** be called by the integrations setup function. 
+    * **m_entities** is set to the **EntitiesInterface**, which can be used to access all entities.
+* Virtual Functions
+    * **connect** (must be overriden)
+    * **disconnect** (must be overriden)
+    * **enterStandby** (overriden if required)
+    * **leaveStandby** (overriden if required)
+    * **sendCommand** gets the commands (must be overriden)
+* **setup** function, must be called by integrations setup function
+* **setState** function indicates change of connection state, must be called by the integration instance.
+
+Sample : 
+
+    void OpenHAB::setup (const QVariantMap& config, QObject *entities, QObject *notifications, QObject* api, QObject *configObj)
+    {
+        Integration::setup (config, entities);
+
+The function **connect** is called at startup and when Wifi connection is reestablished. **disconnect** is called before WiFi is turned off. **enterStandby** and **leaveStandby** are called when the standby mode changes. Especially for polling integrations we recommend to adjust the polling interval when the YIO remote is standby to save power. 
+
+  
