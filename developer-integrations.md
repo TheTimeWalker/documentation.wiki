@@ -99,11 +99,11 @@ While the UI uses CPU only when there is some user interaction, integrations are
 
 * Don't work with **strings**, use **enums**. They are at minimum hundred times faster.
 * Don't rely on compiler optimization. Build **intermediate results** instead of computing again and again the same chains of variantMap.value("xxx").toMap().value("yyy").toMap().value("zzz") 
-* Return references (&) whereever possible instead of copying complex objects like *QVariantMap*, *QStringList*, etc.
+* Return **references** (&) whereever possible instead of copying complex objects like *QVariantMap*, *QStringList*, etc.
 * Use **enter/leaveStandby**
 * Reuse "expensive* objects like *QNetworkAccessManager*
-* Use dynamically allocated objects only if necessary, it helps also to avoid memory leaks.
-* Implement "feature rich classes" instead of implementing multiple used functionalities outside the class 
+* Use **dynamically allocated objects** only if necessary, it helps also to avoid memory leaks.
+* Implement **feature rich classes** instead of implementing multiple used functionalities outside the class 
 
 
  
