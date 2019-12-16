@@ -104,6 +104,7 @@ While the UI uses CPU only when there is some user interaction, integrations are
 * Reuse "expensive* objects like *QNetworkAccessManager*
 * Use **dynamically allocated objects** only if necessary, it helps also to avoid memory leaks.
 * Implement **feature rich classes** instead of implementing multiple used functionalities outside the class 
+* Processing **JSON** data with **QJSonObject** and **QJsonArray** is faster then taking the detour with **QVariantMap** and **QVariantList**
 
 
  
