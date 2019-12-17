@@ -1,12 +1,10 @@
-> **(under initial development)**
-
 Home automation software ([website](https://www.openhab.org/)) for which an integration has been written. This enables certain devices exposed by OpenHAB to be controllable by the YIO remote.
 
 The currently supported devices are:
-- [ ] Blinds
+- [x] Blinds
 - [ ] Heating
-- [ ] Lights
-- [ ] Media players
+- [x] Lights
+- [x] Media players
 - [ ] PVR / TV
 
 Sample config.json **Integration entry** : 
