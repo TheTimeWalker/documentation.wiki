@@ -1,10 +1,10 @@
 # Buildroot
 
-The YIO Remote uses a custom Linux OS for the Raspberry Pi Zero board. It is built with [Buildroot](https://www.buildroot.org/) and managed with [Buildroot Submodule](https://github.com/Openwide-Ingenierie/buildroot-submodule). See [remote-os repository](https://github.com/YIO-Remote/remote-os/tree/dev) for details.
+The YIO Remote uses a custom Linux OS for the Raspberry Pi Zero board. It is built with [Buildroot](https://www.buildroot.org/) and managed with [Buildroot Submodule](https://github.com/Openwide-Ingenierie/buildroot-submodule). See [remote-os repository](https://github.com/YIO-Remote/remote-os/tree/develop) for details.
 
 At the moment Buildroot is only working on Linux. Our attempts to get it running on macOS have been unsuccessful and on Windows we don't have any expertise. Please contact us if you have a working solution.
 
-The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/remote-os/tree/dev/docker) for more information.
+The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/remote-os/tree/develop/docker) for more information.
 
 This documentation is about installing and using Buildroot on Linux.
 
@@ -26,7 +26,7 @@ Since the [YIO remote-os project](https://github.com/YIO-Remote/remote-os) provi
 
 Notes:
 
-- The most up-to-date version is in the dev branch.  
+- The most up-to-date version is in the development branch.  
   Frequent releases for the master branch are planned for the near future.
 - The `make` command will automatically initialize the buildroot Git submodule (`git submodule init && git submodule update`).
 
@@ -41,7 +41,7 @@ Checkout project (if not yet done) and build full cross compiler toolchain inclu
     
     # switch to development branch
     cd remote-os
-    git checkout dev
+    git checkout develop
     
     # build full toolchain without YIO remote SD card image
     make SKIP_BUILD_IMAGE=y 
@@ -61,7 +61,7 @@ A successful build will end with the following messages:
 At the moment the binaries must be provided manually:
 
 The SD card image build requires at least a YIO remote configuration file in `./rpi0/boot/config.json`. The latest version can be found in the [remote-software](https://github.com/YIO-Remote/remote-software) repository.  
-Furthermore all application binaries and resources have to be put in `./overlay/usr/bin/yio-remote/`. These are the remote-software binary, integration plugins, fonts, icons, images and the web-configurator. See [build script in the Docker image](https://github.com/YIO-Remote/remote-os/tree/dev/docker/yio-image/scripts/yio.sh) for a quick and dirty approach until each component will be properly released.
+Furthermore all application binaries and resources have to be put in `./overlay/usr/bin/yio-remote/`. These are the remote-software binary, integration plugins, fonts, icons, images and the web-configurator. See [build script in the Docker image](https://github.com/YIO-Remote/remote-os/tree/develop/docker/yio-image/scripts/yio.sh) for a quick and dirty approach until each component will be properly released.
 
 Once all resources are in place the build is a simple command:
 
@@ -88,7 +88,7 @@ Most important commands:
 |  `make linux-menuconfig` | Configure Linux kernel options. |
 |  `make help`             | Shows all options. |
 
- The project configuration in `rpi0/defconfig` is automatically loaded and saved back depending on the Buildroot command (see [common.mk](https://github.com/YIO-Remote/remote-os/blob/dev/common.mk)). Manual `make savedefconfig BR2_DEFCONFIG=...` and `make defconfig BR2_DEFCONFIG=...` commands are no longer required and automatically taken care of!
+ The project configuration in `rpi0/defconfig` is automatically loaded and saved back depending on the Buildroot command (see [common.mk](https://github.com/YIO-Remote/remote-os/blob/develop/common.mk)). Manual `make savedefconfig BR2_DEFCONFIG=...` and `make defconfig BR2_DEFCONFIG=...` commands are no longer required and automatically taken care of!
 
 ## Write SD Card Image
 
