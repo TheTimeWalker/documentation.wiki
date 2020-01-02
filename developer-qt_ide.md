@@ -134,17 +134,17 @@ Checkout projects:
     
     # switch to development branch
     cd $YIO_SRC/remote-os
-    git checkout dev
+    git checkout develop
     cd $YIO_SRC/remote-software
-    git checkout dev
+    git checkout develop
     cd $YIO_SRC/integration.dock
-    git checkout dev
+    git checkout develop
     cd $YIO_SRC/integration.home-assistant
-    git checkout dev
+    git checkout develop
     cd $YIO_SRC/integration.homey
-    git checkout dev
+    git checkout develop
     cd $YIO_SRC/integration.spotify
-    git checkout dev
+    git checkout develop
 
 The folder structure should look like this now:
 
