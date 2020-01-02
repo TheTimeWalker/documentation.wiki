@@ -60,7 +60,7 @@ Supported IR Extenders
 **Generic**  
 [SSH/SCP](Access-ssh-scp)  
 [Architecture](developer-architecture)  
-[Coding Style](developer-code-style)  
+[Coding Style](Coding-Guidelines)  
 [Configuration File](developer-config-json)  
 [Developing Integrations](developer-integrations)  
 [Entity Types](developer-entity-types)  
