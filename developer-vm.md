@@ -218,7 +218,7 @@ Notes:
 Start toolchain build:
 
     cd $YIO_SRC/remote-os
-    git checkout dev
+    git checkout develop
     make SKIP_BUILD_IMAGE=y
 
 The build will take at least an hour or much longer on a slower system!  
