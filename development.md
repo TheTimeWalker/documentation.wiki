@@ -21,5 +21,9 @@ Setup PlatformIO IDE
 [Configuration File](developer-config-json)  
 [Entity Types](developer-entity-types)  
 [Logging](Logging)  
+
+## Workflow
+
 Git Workflow  
 Pull Requests  
+[Continuous Integration](Continuous-Integration)  
