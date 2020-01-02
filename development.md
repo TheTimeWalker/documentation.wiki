@@ -17,7 +17,7 @@ Setup PlatformIO IDE
 
 [SSH/SCP](Access-ssh-scp)  
 [Architecture](developer-architecture)  
-Coding Style  
+[Coding Guidelines](Coding-Guidelines)  
 [Configuration File](developer-config-json)  
 [Entity Types](developer-entity-types)  
 [Logging](Logging)  
