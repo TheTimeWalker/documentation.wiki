@@ -1,0 +1,122 @@
+# Coding Style
+
+The is the coding standardization for the YIO Remote project.
+
+## Files
+
+Common rules for project files:
+
+- No spaces allowed in file and directory names
+- Code and text files:
+  - No tabs. Use 4 spaces instead.
+  - Max line length: 120 characters.
+  - UTF-8 encoding (except it's a special system file required to be in another encoding).
+    - Do not use the BOM character in UTF-8 files.  
+      It's of no use and certain tools will fail miserable when encountering a BOM (e.g. cpplint).
+  - Use proper linefeeds:
+    - Never hard code line feeds. It won't work on all platforms.  
+      For C++ / Qt use: `endl`
+    - Use Git `core.autocrlf true`
+    - Unix shell scripts must be `\r`
+- CPP files:
+  - lower case naming.
+  - dash character `-` is not allowed.
+
+## Qt C++
+
+We are using the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) as main reference. 
+See validation below for the few exceptions to the guide.
+
+### Validation
+
+Style validation is performed with [cpplint](https://github.com/cpplint/cpplint) on each push with a GitHub Action.  
+If the style violates the guidelines the check will fail and associated with the commit.
+
+Filter settings for cpplint:
+
+| **Filter**            | **Description** |
+|-----------------------|-----------------|
+| -build/c++11          | We don't restrict C++ 11 features   |
+| -build/include_subdir | Header files are in the same folder |
+
+Options for cpplint:
+
+| **Option**       | **Description**                    |
+|------------------|------------------------------------|
+| --linelength=120 | The area of 3270 terminals is over |
+| --root=sources   | Source directory                   |
+
+#### Run cpplint locally
+
+Install cpplint (Python installation required):
+
+    $ pip install cpplint
+
+Run validation in the project's root directory:
+
+    $ cpplint --filter=-build/include_subdir,-build/c++11 --linelength=120 --root=sources --recursive sources
+
+#### Workarounds for cpplint issues
+
+cpplint is a great tool, but it can't handle combined public/protected/private - signal slots specifiers yet.  
+Workaround: use `// NOLINT`
+
+     public slots:  // NOLINT open issue: https://github.com/cpplint/cpplint/pull/99
+
+### Qt Creator
+
+1. Install ClangFormat for your OS:
+    - Linux Ubuntu:
+
+          sudo apt-get install clang-format
+
+    - macOS using [Homebrew](https://brew.sh/):
+
+          brew install clang-format
+
+    - Windows:
+      1. Download a pre-built binary from <http://releases.llvm.org/download.html#9.0.0>.
+      2. Install the package and add the path of %LLVM%\bin to your system environment.
+1. In Qt Creator go to **Help > About Plugins > C++ > Beautifier** and enable the plugin.
+1. Restart Qt.
+1. Go to **Tools -> Options -> Beautifier -> Clang Format**
+1. Verify the `Clang Format command` if it matches the installed version from step 1.
+1. For projects containing a clang format file `.clang-format` in the project's root directory:
+   - Set `Use predefined style` to: `File`.
+   - Set `Fallback style` to: `Google`
+1. Otherwise set `Use customized style` and add the following definition: 
+
+        BasedOnStyle: Google
+        
+        IndentWidth: 4
+        ColumnLimit: 120
+        
+        AccessModifierOffset: -3
+        AlignConsecutiveDeclarations: true
+
+1. To format a source file with the _Beautifier_ definition:  
+   **Choose Tools -> Beautifier -> ClangFormat -> Format Current File**
+
+### Examples
+
+#### Curly Brackets
+
+- Same line as the function definition
+- The else goes on the same line as the closing bracket.
+- Curly brackets are always required, even for single statements!
+
+```
+bool Foo::bar(const QString &newName) {
+    bool success = m_file.rename(newName);
+    if (success) {
+        emit nameChanged(newName);
+    } else {
+        qCWarning(CLASS_LC) << "Error renaming file:" << m_file;
+    }
+    return success;
+}
+```
+
+## Qt QML
+
+TBD
