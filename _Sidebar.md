@@ -65,4 +65,8 @@ Supported IR Extenders
 [Developing Integrations](developer-integrations)  
 [Entity Types](developer-entity-types)  
 [Logging](Logging)  
+
+**Workflow**  
+Git Workflow  
 Pull Requests  
+[Continuous Integration](Continuous-Integration)  
