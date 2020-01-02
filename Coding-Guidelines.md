@@ -18,14 +18,26 @@ Common rules for project files:
       For C++ / Qt use: `endl`
     - Use Git `core.autocrlf true`
     - Unix shell scripts must be `\r`
-- CPP files:
-  - lower case naming.
-  - dash character `-` is not allowed.
+- Each code file should have a GPL-3.0-or-later license header.
+  - The license template is provided in remote-software/license-template.txt
+  - This is mandatory for CPP files and checked with cpplint.
+    - Qt Creator setting: **Tools -> Options... -> C++ -> File Naming**: `License template`
+  - For JavaScript file a short one-liner is sufficient:  
+    `// @License GPL-3.0-or-later - please refer to LICENSE.md file for details`
 
 ## Qt C++
 
 We are using the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) as main reference. 
 See validation below for the few exceptions to the guide.
+
+Additional rules to the Google C++ Style Guide:
+
+- Use the modern `#pragma once` instead of the traditional `#ifndef` header guards
+  - Qt Creator setting: **Tools -> Options... -> C++ -> File Naming**: Check `Include guards`
+- CPP files:
+  - Use lower case naming.
+    - Qt Creator setting: **Tools -> Options... -> C++ -> File Naming**: Check `Lower case file names`
+  - dash character `-` is not allowed.
 
 ### Validation
 
