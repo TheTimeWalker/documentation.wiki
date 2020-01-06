@@ -13,6 +13,10 @@ Setup PlatformIO IDE
 [Dock API](developer-API#yio-remote-api)  
 [Remote API](developer-API#yio-remote-api)  
 
+## Integration Plugins
+
+[Developing Integration Plugins](developer-integrations)  
+
 ## Generic
 
 [SSH/SCP](Access-ssh-scp)  
