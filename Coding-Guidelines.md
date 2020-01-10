@@ -86,6 +86,8 @@ Workaround: use `// NOLINT`
 
           brew install clang-format
 
+      Clang Format command: `/usr/local/bin/clang-format`
+
     - Windows:
       1. Download a pre-built binary from <http://releases.llvm.org/download.html#9.0.0>.
       2. Install the package and add the path of %LLVM%\bin to your system environment.
