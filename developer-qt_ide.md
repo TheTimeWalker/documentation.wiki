@@ -109,11 +109,14 @@ Use the Docker image for cross compilation and image creation. See [Setup Buildr
 
 The YIO software is divided into multiple modules. Each module has its own Git repository:
 
-- remote-os contains the custom Linux build for Raspberry Pi Zero
-- remote-software contains the main remote application software
-- Each integration is in its own integration.xy repository
+- [remote-os](https://github.com/YIO-Remote/remote-os) contains the custom Linux build for Raspberry Pi Zero.
+- [remote-software](https://github.com/YIO-Remote/remote-software/tree/develop) contains the main remote application software.
+- [integrations.library](https://github.com/YIO-Remote/integrations.library/tree/develop) contains all required header files and helper classes for integration plugins.
+- Each integration is in its own integration.xy repository.
 
 To build the YIO Remote software the modules *must* be checked out in the same root folder. The root folder is from now on referred to as `$YIO_SRC`. See section _qmake Environment Variables_ for further information.
+
+*Attention:* the integrations.library module MUST be checked out for remote-software and all integration plugins! It is a mandatory source dependency.
 
 Checkout projects:
 
@@ -124,10 +127,12 @@ Checkout projects:
     cd $YIO_SRC
     git clone https://github.com/YIO-Remote/remote-os.git
     git clone https://github.com/YIO-Remote/remote-software.git
+    git clone https://github.com/YIO-Remote/integrations.library.git
     git clone https://github.com/YIO-Remote/integration.dock.git
     # checkout optional integration plugins
     git clone https://github.com/YIO-Remote/integration.home-assistant.git
     git clone https://github.com/YIO-Remote/integration.homey.git
+    git clone https://github.com/YIO-Remote/integration.openhab.git
     git clone https://github.com/YIO-Remote/integration.openweather.git
     git clone https://github.com/YIO-Remote/integration.roon.git
     git clone https://github.com/YIO-Remote/integration.spotify.git
@@ -136,6 +141,8 @@ Checkout projects:
     cd $YIO_SRC/remote-os
     git checkout develop
     cd $YIO_SRC/remote-software
+    git checkout develop
+    cd $YIO_SRC/integrations.library
     git checkout develop
     cd $YIO_SRC/integration.dock
     git checkout develop
