@@ -1,6 +1,42 @@
 Integrations are the interface between YIO-remote and the outside world.
 Using the "smarthome - typical" openHAB integration as example the necessary pieces of an integration are explained.
 
+## Plugin Project Setup
+
+### Environment Setup
+
+To develop a YIO Remote integration plugin the [integrations.library](https://github.com/YIO-Remote/integrations.library/tree/develop) project needs to be checked out and made accessible for the plugin project.  
+We recommend to check out `integrations.library` on the same level as the plugin project. I.e. the library can be referenced with the default path `../integrations.library`.  
+This is the only mandatory dependency of an integration plugin project.
+
+Example for an imaginary FooBar plugin:
+
+    ~/projects
+    └── yio
+        ├── integration.foobar
+        ├── integrations.library
+        └── remote-software
+
+For other non-standard project setups there's the `YIO_SRC` environment variable. It needs to be initialized to the base directory of the integrations.library project.
+
+### Plugin Project File
+
+Blueprint to include one or more integration Qt project includes into the plugin project:
+
+    INTG_LIB_PATH = $$(YIO_SRC)
+    isEmpty(INTG_LIB_PATH) {
+        INTG_LIB_PATH = $$clean_path($$PWD/../integrations.library)
+        message("Environment variables YIO_SRC not defined! Using '$$INTG_LIB_PATH' for integrations.library project.")
+    } else {
+        INTG_LIB_PATH = $$(YIO_SRC)/integrations.library
+        message("YIO_SRC is set: using '$$INTG_LIB_PATH' for integrations.library project.")
+    }
+
+    ! include($$INTG_LIB_PATH/yio-plugin-lib.pri) {
+        error( "Cannot find the yio-plugin-lib.pri file!" )
+    }
+
+
 ## The plugin class - instance factory
  The plugin class is used to setup an integration. Its **create** function is used to create one or more integration instances. An integration should used categorized logging, which can be controlled from outside to adjust the log levels using **setLogEnabled** function. A reference of the *_log* object must be propagated to the integration instances. 
 The category name must be equal to the name of the plugin.
