@@ -4,6 +4,7 @@
 [Remote](info-remote)  
 [Dock](info-Dock)  
 [FAQ](FAQ)
+[Supporters](Project-supporters)
 
 ## YIO Social
 
