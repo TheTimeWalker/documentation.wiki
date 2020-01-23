@@ -5,6 +5,10 @@ Big thanks to the following supporters who pledged on Kickstarter to support the
 * benjinho
 * Maximilian Franzke
 * Anakyn Labs
+* intelliweights
+* Vito Telischak
+* Victor Rasmussen
+* The Creative Fund by BackerKit
 
 
 ***
