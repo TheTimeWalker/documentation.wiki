@@ -40,7 +40,7 @@ Entities are the supported device types with YIO, The following entities are cur
 - [x] Blinds
 - [x] Lights
 - [x] Media players
-- [ ] Heating
+- [x] Heating
 - [ ] PVR / TV
 
 ## Development
