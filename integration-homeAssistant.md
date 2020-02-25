@@ -2,7 +2,7 @@ Original SmartHome Backend software ([website](https://www.home-assistant.io/)) 
 
 The currently supported devices are:
 - [x] Blinds
-- [ ] Heating
+- [x] Heating
 - [x] Lights
 - [x] Media players
 - [ ] PVR / TV
