@@ -177,7 +177,7 @@ If the YIO_### variables are not defined qmake will issue warnings, that the def
 
 ## Cross-Compilation Configuration
 
-> The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm.md) topic.
+> The cross-compilation setup on Linux is documented in the [Developer VM Setup](developer-vm) topic.
 
 ## Importing YIO Projects
 
@@ -190,7 +190,7 @@ If the YIO_### variables are not defined qmake will issue warnings, that the def
    `$YIO_SRC/remote-software/remote.pro`
 
 3. Check the Desktop Qt Kit in the right-hand panel to associate the project with a particular kit.  
-   > If you have defined a cross compilation kit you can select both to easily switch between local desktop development and Raspberry Pi cross compilation & remote deployment and execution. See [Developer VM Setup](developer-vm.md) about how to configure cross compilation on Linux.
+   > If you have defined a cross compilation kit you can select both to easily switch between local desktop development and Raspberry Pi cross compilation & remote deployment and execution. See [Developer VM Setup](developer-vm) about how to configure cross compilation on Linux.
 
    1. **Optional:** Now would be a good time to change the shadow build output directories.  
       See next section for details.
