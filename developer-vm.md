@@ -291,7 +291,8 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 
     ![RPi Debugger](images/qt/kit-rpi-debugger.png)
 
-### Define RPi Zero as new Device
+   
+### Define RPi Zero as new Device
 
 1. Select _Devices_ in the Options dialog list.
 
