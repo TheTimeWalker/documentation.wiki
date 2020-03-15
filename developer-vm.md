@@ -306,7 +306,7 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 1. In the connection page enter the following information:
    - Name: `YIO Remote`
    - Host name or IP address
-   - Username: `yio`
+   - Username: `root`
 
 1. In the Key Deployment page create a new key pair and deploy the public key to the device.
 
