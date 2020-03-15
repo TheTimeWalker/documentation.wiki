@@ -271,7 +271,7 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 
     ![RPi C Compiler](images/qt/kit-rpi-c-compiler.png)
 
-1. Define C++ compiler: click _Add_ and select GCC -> C
+1. Define C++ compiler: click _Add_ and select GCC -> C++
    1. Name: `RPi g++`
    2. Compiler path:  
       `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/arm-buildroot-linux-gnueabihf-g++`
