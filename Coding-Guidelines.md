@@ -62,7 +62,7 @@ Options for cpplint:
 
 Install cpplint (Python installation required):
 
-    $ pip install cpplint
+    $ sudo pip3 install --system cpplint
 
 Run validation in the project's root directory:
 
