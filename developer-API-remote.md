@@ -40,11 +40,13 @@ After successful authentication the client is flagged to be able to communicate 
 
 ### Get configuration
 Command:
+
       {
         "type":"getconfig"
       }
 
 Response:
+
       {
         "type":"config",
         "config":<config>
@@ -55,18 +57,21 @@ Full config as json.
 
 ### Set configuration
 Command:
+
       {
         "type":"setconfig",
         "config":<config>
       }
 
 Response on success:
+
       {
         "success": true,
         "type":"setconfig"
       }
 
 Response on failure:
+
       {
         "success": false,
         "type":"setconfig"
