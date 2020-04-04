@@ -20,7 +20,7 @@ The client needs to respond with:
         "token": "<token>"
     }
 
-If you don't provide a token or the token is invalid, you get an error message:
+If you don't provide a token or the token is invalid, you get an error message and the connection is disconnected:
 
     {
         "type":"auth",
@@ -116,11 +116,36 @@ Response on success:
         "entities":<entities list>
     }
 
-Returns a list of entities.    
+String list. Returns a list of entities.    
 
 Response on failure:
 
     {
         "success": false,
         "type":"entities"
+    }
+
+
+### Get all integrations
+Command:
+
+    {
+        "type":"getIntegrations"
+    }
+
+Response on success:
+
+    {
+        "success": true,
+        "type":"integrations",
+        "integrations":<integrations list>
+    }
+
+String list. Returns a list of integrations.    
+
+Response on failure:
+
+    {
+        "success": false,
+        "type":"integrations"
     }
