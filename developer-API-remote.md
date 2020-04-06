@@ -112,6 +112,13 @@ Setting a new config will reload the UI, but won't add entities or integrations 
 
 
 # Integrations
+## Discover integrations on the network
+Scans for all supported integrations.
+
+## Discover one specific integration on the network
+Scans for one specific integration.
+
+
 ## Get supported integrations (list of supported integrations)
 Command:
 
@@ -173,14 +180,14 @@ Response on failure:
     }
 
 
-## Get integrations data
-Returns the data required to set up an integration
+## Get data required to set up an integration
+Returns the data required to set up an integration.
 
 Command:
 
     {
         "id": 22,
-        "type": "get_integration_data"
+        "type": "get_integration_setup_data"
     }
 
 Response on success:
@@ -189,7 +196,10 @@ Response on success:
         "id": 22,
         "success": true,
         "type": "result",
-        "data": {}
+        "data": {
+            "ip": "",
+            "token", ""
+        }
     }
 
 Returns a json with all required data fields for the integration. If no data is required, returns and empty object.
@@ -230,15 +240,45 @@ Command:
 Response on success:
 
     {
-        "id":22,
+        "id": 22,
         "success": true,
-        "type":"result"
+        "type": "result"
     }
 
 Response on failure:
 
     {
-        "id":22,
-        "success":false,
-        "type":"result"
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Remove integration
+Remove an integration from the config file and the memory database
+
+Command:
+
+    {
+        "id": 22,
+        "type": "remove_integration",
+        "integration_id": "homeassistant_pro"
+    }
+
+`integration_id` is the unique id of the integration
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
     }
