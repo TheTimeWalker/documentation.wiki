@@ -282,3 +282,143 @@ Response on failure:
         "success": false,
         "type": "result"
     }
+
+Adding and removing an integration will be reflected in the UI. (In Settings/Integrations)
+
+# Entities
+## Get supported entities (list of supported entities)
+Command:
+
+    {
+        "id": 22,
+        "type": "get_supported_entities"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "supported_entities": [
+            "light",
+            "blind",
+            "media_player",
+            "climate"
+        ]
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Get loaded entities (list of loaded entities)
+Returns the entities loaded by the remote from the configuration.
+
+Command:
+
+    {
+        "id": 22,
+        "type": "get_loaded_entities"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "loaded_entities": [
+            "cover.living_room_blinds_level",
+            "climate.kitchen_radiator_heating_1",
+            "light.kitchen_dimmer_level"
+        ]
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Add entity
+Add a new entity to the config file and load it to the memory database
+
+Command:
+
+    {
+        "id": 22,
+        "type": "add_entity",
+        "config": {
+            "type": "light",
+            "entity_id": "light.entrance_lamp_level",
+            "friendly_name": "Entrance lamp",
+            "integration": "homeassistant",
+            "supported_features": [
+                    "BRIGHTNESS",
+                    "COLOR"
+            ]
+        }
+    }
+
+`type` is the type of entity
+`entity_id` a unique id
+`friendly_name` how the entity should show up on the UI
+`integration` the integration that handles the entity
+`supported_features` what features the entity has. This information usually comes from the integration. Leave blank if not known.
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Remove entity
+Remove an entity from the config file and the memory database
+
+Command:
+
+    {
+        "id": 22,
+        "type": "remove_entity",
+        "entity_id": "light.entrance_lamp_level"
+    }
+
+`entity_id` is the unique id of the entity
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+Adding or removing an entity has no effect on the UI. The user needs to add it to the UI via profiles.
