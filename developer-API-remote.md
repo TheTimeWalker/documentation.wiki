@@ -149,7 +149,7 @@ Response on failure:
     }
 
 
-## Get loaded integrations (list of loaded integrations)
+## Get loaded integrations (json of loaded integrations)
 Returns the integrations loaded by the remote from the configuration.
 
 Command:
@@ -165,10 +165,37 @@ Response on success:
         "id": 22,
         "success": true,
         "type": "result",
-        "loaded_integrations": [
-            "homeassistant",
-            "spotify"
-        ]
+        "loaded_integrations": {
+            "homeassistant": {
+                "data": [
+                    {
+                        "data": {
+                            "ip": "192.168.0.10:8123",
+                            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9"
+                        },
+                        "friendly_name": "Home Assistant",
+                        "id": "homeassistant"
+                    }
+                ],
+                "mdns": "_hap._tcp"
+            },
+            "spotify": {
+                "data": [
+                    {
+                        "data": {
+                            "access_token": "lCzbkuM8wGgCo0FiE",
+                            "client_id": "dklfj4897r8912up48fjoi398puo",
+                            "client_secret": "fdajh42907t49128ufioprwh",
+                            "entity_id": "spotify.spotify",
+                            "refresh_token": "zXQktUpnJoyGY"
+                        },
+                        "friendly_name": "Spotify",
+                        "id": "spotify"
+                    }
+                ],
+                "mdns": "_spotify-connect._tcp"
+            }
+        }
     }
 
 Response on failure:
@@ -317,7 +344,7 @@ Response on failure:
     }
 
 
-## Get loaded entities (list of loaded entities)
+## Get loaded entities (json of loaded entities)
 Returns the entities loaded by the remote from the configuration.
 
 Command:
@@ -333,11 +360,43 @@ Response on success:
         "id": 22,
         "success": true,
         "type": "result",
-        "loaded_entities": [
-            "cover.living_room_blinds_level",
-            "climate.kitchen_radiator_heating_1",
-            "light.kitchen_dimmer_level"
-        ]
+        "loaded_entities": {
+            "blind": [
+                {
+                    "area": "Living room",
+                    "entity_id": "cover.living_room_blinds_level",
+                    "friendly_name": "Living room blinds",
+                    "integration": "homeassistant",
+                    "supported_features": [
+                        "OPEN",
+                        "CLOSE",
+                        "STOP",
+                        "POSITION"
+                    ]
+                }
+            ],
+            "light": [
+                {
+                "area": "Entrance",
+                    "entity_id": "light.entrance_lamp_level",
+                    "friendly_name": "Entrance lamp",
+                    "integration": "homeassistant",
+                    "supported_features": [
+                        "BRIGHTNESS"
+                    ]
+                },
+                {
+                    "area": "Kitchen",
+                    "entity_id": "light.kitchen_dimmer_level",
+                    "friendly_name": "Kitchen lamp",
+                    "integration": "homeassistant",
+                    "supported_features": [
+                        "BRIGHTNESS",
+                        "COLOR"
+                    ]
+                }
+            ]
+        }
     }
 
 Response on failure:
