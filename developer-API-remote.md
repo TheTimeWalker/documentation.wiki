@@ -481,3 +481,217 @@ Response on failure:
     }
 
 Adding or removing an entity has no effect on the UI. The user needs to add it to the UI via profiles.
+
+
+# Profiles
+## Get all profiles (json of all profiles)
+Command:
+
+    {
+        "id": 22,
+        "type": "get_all_profiles"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "profiles": {
+            "0": {
+                "favorites": [
+                    "spotify.spotify",
+                    "light.living_room_lamp_level",
+                    "light.living_room_corner_lamp_level",
+                    "light.kitchen_dimmer_level",
+                    "light.kitchen_table_lamp_level",
+                    "light.desk_lamp"
+                ],
+                "name": "Marton",
+                "pages": [
+                    "favorites",
+                    "5",
+                    "1",
+                    "0",
+                    "6",
+                    "settings"
+                ]
+            },
+            "1": {
+                "favorites": [
+                    "media_player.beoplay_m5"
+                ],
+                "name": "Niels",
+                "pages": [
+                    "favorites",
+                    "5",
+                    "6"
+                ]
+            }
+        }
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Add new profile
+Create new profile and add it to the config.
+Command:
+
+    {
+        "id": 22,
+        "type": "add_profile",
+        "profile": {
+            <uuid>: {
+                "favorites": [
+                    "media_player.beoplay_m5"
+                ],
+                "name": "Niels",
+                "pages": [
+                    "favorites",
+                    "5",
+                    "6"
+                ]
+            }
+        }
+    }
+
+`uuid` is the unique id of the profile
+`favorites` if no favorites, leave empty array
+`name` name of the profile
+`pages` if no pages, leave empty array
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Update profile
+Command:
+
+    {
+        "id": 22,
+        "type": "update_profile",
+        "<uuid>": {
+                "favorites": [
+                    "media_player.beoplay_m5"
+                ],
+                "name": "Niels",
+                "pages": [
+                    "favorites",
+                    "5",
+                    "6"
+                ]
+        }
+    }
+
+`uuid` is the unique id of the profile
+`favorites` if no favorites, leave empty array
+`name` name of the profile
+`pages` if no pages, leave empty array
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Remove profile
+Command:
+
+    {
+        "id": 22,
+        "type": "remove_profile",
+        "id": <uuid>
+    }
+
+`id` is the unique id of the profile
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+# Pages
+## Get all pages (json of all pages)
+Command:
+
+    {
+        "id": 22,
+        "type": "get_all_pages"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "pages": {
+            "0": {
+                "groups": [
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe8aed",
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe9aed"
+                ],
+                "image": "/boot/livingroom.jpg",
+                "name": "Living room"
+            },
+            "1": {
+                "groups": [
+                    "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed"
+                ],
+                "image": "/boot/kitchen.jpg",
+                "name": "Kitchen"
+            }
+        }
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
