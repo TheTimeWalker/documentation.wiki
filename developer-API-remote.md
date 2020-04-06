@@ -38,6 +38,27 @@ or
 After successful authentication the client is flagged to be able to communicate with the API, until the client is disconnected. Client needs to authenticate after reconnecting.
 
 # Commands
+Commands are sent to the API as JSON. Not all commands have a response. Commands either return true or false and the payload if there's any.
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result",
+        "message": "Optional message for the error."
+    }
+
+Some commands return a message as part of the failed execution of the command to explain the error.
+
 
 # System
 ## Reboot remote
@@ -108,7 +129,7 @@ Response on failure:
         "type": "result",
     }
 
-Setting a new config will reload the UI, but won't add entities or integrations to the memory databases.
+Setting a new config will reload the UI, but won't add entities or integrations to the memory databases. A reboot is needed after uploading a whole new configuration.
 
 
 # Integrations
@@ -542,6 +563,35 @@ Response on failure:
     }
 
 
+## Set profile
+Activates the profile
+
+Command:
+    {
+        "id": 22,
+        "type": "set_profile",
+        "profile": "<uuid>"
+    }
+
+`uuid` is the unique id of the profile
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
 ## Add new profile
 Create new profile and add it to the config.
 Command:
@@ -550,7 +600,7 @@ Command:
         "id": 22,
         "type": "add_profile",
         "profile": {
-            <uuid>: {
+            "<uuid>": {
                 "favorites": [
                     "media_player.beoplay_m5"
                 ],
