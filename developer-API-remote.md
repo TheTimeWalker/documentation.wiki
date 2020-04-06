@@ -214,7 +214,8 @@ Command:
 
     {
         "id": 22,
-        "type": "get_integration_setup_data"
+        "type": "get_integration_setup_data",
+        "integration: "homeassistant"
     }
 
 Response on success:
@@ -686,6 +687,256 @@ Response on success:
                 "name": "Kitchen"
             }
         }
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Add new page
+Create new page and add it to the config.
+Command:
+
+    {
+        "id": 22,
+        "type": "add_page",
+        "page": {
+            "<uuid>": {
+                "groups": [
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe8aed",
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe9aed"
+                ],
+                "image": "/boot/livingroom.jpg",
+                "name": "Living room"
+            }
+        }
+    }
+
+`uuid` is the unique id of the page
+`groups` the groups the page contains
+`name` name of the page
+`image` header image of the page
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Update page
+Command:
+
+    {
+        "id": 22,
+        "type": "update_page",
+        "<uuid>": {
+                "groups": [
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe8aed",
+                    "ac9aa887-8d76-440d-b6fa-74ac2cbe9aed"
+                ],
+                "image": "/boot/livingroom.jpg",
+                "name": "Living room"
+        }
+    }
+
+`uuid` is the unique id of the page
+`groups` the groups the page contains
+`name` name of the page
+`image` header image of the page
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Remove page
+Command:
+
+    {
+        "id": 22,
+        "type": "remove_page",
+        "id": <uuid>
+    }
+
+`id` is the unique id of the page
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+# Groups
+## Get all groups (json of all groups)
+Command:
+
+    {
+        "id": 22,
+        "type": "get_all_groups"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "groups": {
+            "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed": {
+                "entities": [
+                    "climate.kitchen_radiator_heating_1"
+                ],
+                "name": "Heating",
+                "switch": false
+            },
+            "ac9aa887-8d66-570d-b6fa-74ac2cbe9aed": {
+                "entities": [
+                    "climate.bedroom_radiator_heating_1"
+                ],
+                "name": "Heating",
+                "switch": false
+            }
+        }
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Add new group
+Create new group and add it to the config.
+Command:
+
+    {
+        "id": 22,
+        "type": "add_group",
+        "group": {
+            "<uuid>": {
+                "entities": [
+                    "climate.bedroom_radiator_heating_1"
+                ],
+                "name": "Heating"
+            }
+        }
+    }
+
+`uuid` is the unique id of the group
+`entitie` entities that the group contains
+`name` name of the group
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Update group
+Command:
+
+    {
+        "id": 22,
+        "type": "update_group",
+        "<uuid>": {
+                "entities": [
+                    "climate.bedroom_radiator_heating_1"
+                ],
+                "name": "Heating"
+        }
+    }
+
+`uuid` is the unique id of the group
+`entitie` entities that the group contains
+`name` name of the group
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Remove group
+Command:
+
+    {
+        "id": 22,
+        "type": "remove_group",
+        "id": <uuid>
+    }
+
+`id` is the unique id of the group
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
     }
 
 Response on failure:
