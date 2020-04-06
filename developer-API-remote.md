@@ -946,3 +946,125 @@ Response on failure:
         "success": false,
         "type": "result"
     }
+
+
+# Settings
+## Get language list (list of all languages)
+Command:
+
+    {
+        "id": 22,
+        "type": "get_languages"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+        "languages": [
+            {
+                "name": "български",
+                "id": "bg_BG"
+            },
+            {
+                "name": "Català",
+                "id": "ca_ES"
+            },
+            {
+                "name": "Čeština",
+                "id": "cs_CZ"
+            }
+        ]
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Set language
+Command:
+
+    {
+        "id": 22,
+        "type": "set_language",
+        "language": "bg_BG"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Set auto brightness
+Command:
+
+    {
+        "id": 22,
+        "type": "set_auto_brightness",
+        "value": true
+    }
+
+`value` true or false for on and off
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Set dark mode
+Command:
+
+    {
+        "id": 22,
+        "type": "set_dark_mode",
+        "value": true
+    }
+
+`value` true or false for on and off
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
