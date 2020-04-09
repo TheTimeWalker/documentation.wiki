@@ -70,8 +70,8 @@ Command:
         "action": "pressed"
     }
 
-`name` name of the button you'd like to simulate: `top right`, `top left`, `bottom right`, `bottom left`, `dpad left`, `dpad right`, `dpad up`, `dpad down`, `dpad middle`, `volume up`, `volume down`, `channel up`, `channel down`
-`action` can be `press` or `longpress`
+`name`: name of the button you'd like to simulate: `top right`, `top left`, `bottom right`, `bottom left`, `dpad left`, `dpad right`, `dpad up`, `dpad down`, `dpad middle`, `volume up`, `volume down`, `channel up`, `channel down`
+`action`: can be `press` or `longpress`
 
 No response.
 
@@ -297,10 +297,10 @@ Command:
         }
     }
 
-`type` is the type of integration from supported integrations.
-`id` a unique id
-`friendly_name` how the integration should show up on the UI
-`data` required data fields to configure the integration
+`type`: is the type of integration from supported integrations.
+`id`: a unique id
+`friendly_name`: how the integration should show up on the UI
+`data`: required data fields to configure the integration
 
 Response on success:
 
@@ -338,10 +338,10 @@ Command:
         }
     }
 
-`type` is the type of integration from supported integrations.
-`id` a unique id
-`friendly_name` how the integration should show up on the UI
-`data` required data fields to configure the integration
+`type`: is the type of integration from supported integrations.
+`id`: a unique id
+`friendly_name`: how the integration should show up on the UI
+`data`: required data fields to configure the integration
 
 Response on success:
 
@@ -371,7 +371,7 @@ Command:
         "integration_id": "homeassistant_pro"
     }
 
-`integration_id` is the unique id of the integration
+`integration_id`: is the unique id of the integration
 
 Response on success:
 
@@ -507,11 +507,11 @@ Command:
         }
     }
 
-`type` is the type of entity
-`entity_id` a unique id
-`friendly_name` how the entity should show up on the UI
-`integration` the integration that handles the entity
-`supported_features` what features the entity has. This information usually comes from the integration. Leave blank if not known.
+`type`: is the type of entity
+`entity_id`: a unique id
+`friendly_name`: how the entity should show up on the UI
+`integration`: the integration that handles the entity
+`supported_features`: what features the entity has. This information usually comes from the integration. Leave blank if not known.
 
 Response on success:
 
@@ -550,11 +550,11 @@ Command:
         }
     }
 
-`type` is the type of entity
-`entity_id` a unique id
-`friendly_name` how the entity should show up on the UI
-`integration` the integration that handles the entity
-`supported_features` what features the entity has. This information usually comes from the integration. Leave blank if not known.
+`type`: is the type of entity
+`entity_id`: a unique id
+`friendly_name`: how the entity should show up on the UI
+`integration`: the integration that handles the entity
+`supported_features`: what features the entity has. This information usually comes from the integration. Leave blank if not known.
 
 Response on success:
 
@@ -584,7 +584,7 @@ Command:
         "entity_id": "light.entrance_lamp_level"
     }
 
-`entity_id` is the unique id of the entity
+`entity_id`: is the unique id of the entity
 
 Response on success:
 
@@ -673,7 +673,7 @@ Command:
         "profile": "0"
     }
 
-`profile` is the unique id of the profile
+`profile`: is the unique id of the profile
 
 Response on success:
 
@@ -714,10 +714,10 @@ Command:
         }
     }
 
-`uuid` is the unique id of the profile
-`favorites` if no favorites, leave empty array
-`name` name of the profile
-`pages` if no pages, leave empty array
+`uuid`: is the unique id of the profile
+`favorites`: if no favorites, leave empty array
+`name`: name of the profile
+`pages`: if no pages, leave empty array
 
 Response on success:
 
@@ -755,10 +755,10 @@ Command:
         }
     }
 
-`uuid` is the unique id of the profile
-`favorites` if no favorites, leave empty array
-`name` name of the profile
-`pages` if no pages, leave empty array
+`uuid`: is the unique id of the profile
+`favorites`: if no favorites, leave empty array
+`name`: name of the profile
+`pages`: if no pages, leave empty array
 
 Response on success:
 
@@ -786,7 +786,7 @@ Command:
         "id": 28491
     }
 
-`id` is the unique id of the profile
+`id`: is the unique id of the profile
 
 Response on success:
 
@@ -867,10 +867,10 @@ Command:
         }
     }
 
-`uuid` is the unique id of the page
-`groups` the groups the page contains
-`name` name of the page
-`image` header image of the page
+`uuid`: is the unique id of the page
+`groups`: the groups the page contains
+`name`: name of the page
+`image`: header image of the page
 
 Response on success:
 
@@ -905,10 +905,10 @@ Command:
         }
     }
 
-`uuid` is the unique id of the page
-`groups` the groups the page contains
-`name` name of the page
-`image` header image of the page
+`uuid`: is the unique id of the page
+`groups`: the groups the page contains
+`name`: name of the page
+`image`: header image of the page
 
 Response on success:
 
@@ -936,7 +936,7 @@ Command:
         "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9a2d"
     }
 
-`id` is the unique id of the page
+`id`: is the unique id of the page
 
 Response on success:
 
@@ -1014,9 +1014,9 @@ Command:
         }
     }
 
-`uuid` is the unique id of the group
-`entitie` entities that the group contains
-`name` name of the group
+`uuid`: is the unique id of the group
+`entitie`: entities that the group contains
+`name`: name of the group
 
 Response on success:
 
@@ -1049,9 +1049,9 @@ Command:
         }
     }
 
-`uuid` is the unique id of the group
-`entitie` entities that the group contains
-`name` name of the group
+`uuid`: is the unique id of the group
+`entitie`: entities that the group contains
+`name`: name of the group
 
 Response on success:
 
@@ -1079,7 +1079,7 @@ Command:
         "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed"
     }
 
-`id` is the unique id of the group
+`id`: is the unique id of the group
 
 Response on success:
 
@@ -1173,7 +1173,7 @@ Command:
         "value": true
     }
 
-`value` true or false for on and off
+`value`: true or false for on and off
 
 Response on success:
 
@@ -1201,7 +1201,7 @@ Command:
         "value": true
     }
 
-`value` true or false for on and off
+`value`: true or false for on and off
 
 Response on success:
 
