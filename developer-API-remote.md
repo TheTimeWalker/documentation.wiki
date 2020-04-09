@@ -60,6 +60,22 @@ Response on failure:
 Some commands return a message as part of the failed execution of the command to explain the error.
 
 
+# Button simulation
+## Press and longpress
+Command:
+
+    {
+        "type": "button",
+        "name": "top right",
+        "action": "pressed"
+    }
+
+`name` name of the button you'd like to simulate: `top right`, `top left`, `bottom right`, `bottom left`, `dpad left`, `dpad right`, `dpad up`, `dpad down`, `dpad middle`, `volume up`, `volume down`, `channel up`, `channel down`
+`action` can be `press` or `longpress`
+
+No response.
+
+
 # System
 ## Reboot remote
 Command:
@@ -236,7 +252,7 @@ Command:
     {
         "id": 22,
         "type": "get_integration_setup_data",
-        "integration: "homeassistant"
+        "integration": "homeassistant"
     }
 
 Response on success:
@@ -270,6 +286,47 @@ Command:
     {
         "id": 22,
         "type": "add_integration",
+        "config": {
+            "type": "homeassistant",
+            "id": "homeassistant_pro",
+            "friendly_name": "My Home Assistant Server",
+            "data": {
+                "ip": "192.168.0.2",
+                "token": "832748hfjkdfu21ytr79218ohfi2"
+            }
+        }
+    }
+
+`type` is the type of integration from supported integrations.
+`id` a unique id
+`friendly_name` how the integration should show up on the UI
+`data` required data fields to configure the integration
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Update integration
+Update an integration
+
+Command:
+
+    {
+        "id": 22,
+        "type": "update_integration",
         "config": {
             "type": "homeassistant",
             "id": "homeassistant_pro",
@@ -473,6 +530,49 @@ Response on failure:
     }
 
 
+## Update entity
+Update an entity
+
+Command:
+
+    {
+        "id": 22,
+        "type": "update_entity",
+        "config": {
+            "type": "light",
+            "entity_id": "light.entrance_lamp_level",
+            "friendly_name": "Entrance lamp",
+            "integration": "homeassistant",
+            "supported_features": [
+                    "BRIGHTNESS",
+                    "COLOR"
+            ]
+        }
+    }
+
+`type` is the type of entity
+`entity_id` a unique id
+`friendly_name` how the entity should show up on the UI
+`integration` the integration that handles the entity
+`supported_features` what features the entity has. This information usually comes from the integration. Leave blank if not known.
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
 ## Remove entity
 Remove an entity from the config file and the memory database
 
@@ -570,10 +670,10 @@ Command:
     {
         "id": 22,
         "type": "set_profile",
-        "profile": "<uuid>"
+        "profile": "0"
     }
 
-`uuid` is the unique id of the profile
+`profile` is the unique id of the profile
 
 Response on success:
 
@@ -683,7 +783,7 @@ Command:
     {
         "id": 22,
         "type": "remove_profile",
-        "id": <uuid>
+        "id": 28491
     }
 
 `id` is the unique id of the profile
@@ -833,7 +933,7 @@ Command:
     {
         "id": 22,
         "type": "remove_page",
-        "id": <uuid>
+        "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9a2d"
     }
 
 `id` is the unique id of the page
@@ -976,7 +1076,7 @@ Command:
     {
         "id": 22,
         "type": "remove_group",
-        "id": <uuid>
+        "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed"
     }
 
 `id` is the unique id of the group
