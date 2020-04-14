@@ -807,7 +807,8 @@ Command:
     {
         "id": 22,
         "type": "update_profile",
-        "<uuid>": {
+        "uuid": "13478130",
+        "data": {
                 "favorites": [
                     "media_player.beoplay_m5"
                 ],
