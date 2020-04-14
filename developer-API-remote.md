@@ -731,6 +731,7 @@ Response on failure:
 Activates the profile
 
 Command:
+
     {
         "id": 22,
         "type": "set_profile",
