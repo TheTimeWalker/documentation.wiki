@@ -961,7 +961,8 @@ Command:
     {
         "id": 22,
         "type": "update_page",
-        "<uuid>": {
+        "uuid": "38478347019",
+        "data": {
                 "groups": [
                     "ac9aa887-8d76-440d-b6fa-74ac2cbe8aed",
                     "ac9aa887-8d76-440d-b6fa-74ac2cbe9aed"
@@ -1107,7 +1108,8 @@ Command:
     {
         "id": 22,
         "type": "update_group",
-        "<uuid>": {
+        "uuid": "18749168",
+        "data": {
                 "entities": [
                     "climate.bedroom_radiator_heating_1"
                 ],
