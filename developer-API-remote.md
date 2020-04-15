@@ -123,6 +123,14 @@ Response on failure:
         "type": "result",
     }
 
+On event, the following response:
+
+    {
+        "event": "config_changed"
+    }
+
+`event`: type of event what changed: `config_changed`, `settings_changed`, `profileId_changed`, `profileFavorites_changed`, `profiles_changed`, `uiConfig_changed`, `pages_changed`, `groups_changed`
+
 
 ## Unsubscribe from events
 Command:
