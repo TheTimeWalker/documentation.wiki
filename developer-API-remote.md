@@ -503,43 +503,18 @@ Response on success:
         "id": 22,
         "success": true,
         "type": "result",
-        "available_entities": {
-            "blind": [
-                {
-                    "area": "Living room",
-                    "entity_id": "cover.living_room_blinds_level",
-                    "friendly_name": "Living room blinds",
-                    "integration": "homeassistant",
-                    "supported_features": [
-                        "OPEN",
-                        "CLOSE",
-                        "STOP",
-                        "POSITION"
-                    ]
-                }
-            ],
-            "light": [
-                {
-                "area": "Entrance",
-                    "entity_id": "light.entrance_lamp_level",
-                    "friendly_name": "Entrance lamp",
-                    "integration": "homeassistant",
-                    "supported_features": [
-                        "BRIGHTNESS"
-                    ]
-                },
-                {
-                    "area": "Kitchen",
-                    "entity_id": "light.kitchen_dimmer_level",
-                    "friendly_name": "Kitchen lamp",
-                    "integration": "homeassistant",
-                    "supported_features": [
-                        "BRIGHTNESS",
-                        "COLOR"
-                    ]
-                }
-            ]
-        }
+        "available_entities": [
+            {
+                "entity_id": "light.kitchen_dimmer_level",
+                "type": "light",
+                "integration_id": "homeassistant"
+            },
+            {
+                "entity_id": "cover.living_room_blinds_level",
+                "type": "blind",
+                "integration_id": "homeassistant"
+            }
+        ]
     }
 
 Response on failure:
