@@ -97,6 +97,58 @@ Command:
 No response. The connection will be disconnected when the remote shuts down.
 
 
+## Subscribe to events.
+For example: when a configuration part changes or an entity changes.
+
+Command:
+
+    {
+        "id": 24,
+        "type": "subscribe_events"
+    }
+
+Response on success:
+
+    {
+        "id": 24,
+        "success": true,
+        "type": "result",
+    }
+
+Response on failure:
+
+    {
+        "id": 24,
+        "success": false,
+        "type": "result",
+    }
+
+
+## Unsubscribe from events
+Command:
+
+    {
+        "id": 24,
+        "type": "unsubscribe_events"
+    }
+
+Response on success:
+
+    {
+        "id": 24,
+        "success": true,
+        "type": "result",
+    }
+
+Response on failure:
+
+    {
+        "id": 24,
+        "success": false,
+        "type": "result",
+    }
+
+
 # Configuration
 ## Get configuration (the whole configuration)
 Command:
