@@ -567,12 +567,19 @@ Response on success:
             {
                 "entity_id": "light.kitchen_dimmer_level",
                 "type": "light",
-                "integration_id": "homeassistant"
+                "friendly_name": "Kitchen lamp",
+                "integration": "homeassistant",
+                "supported_features": [
+                    "BRIGHTNESS",
+                    "COLOR"
+                ]
             },
             {
                 "entity_id": "cover.living_room_blinds_level",
                 "type": "blind",
-                "integration_id": "homeassistant"
+                "friendly_name": "",
+                "integration": "homeassistant",
+                "supported_features": []
             }
         ]
     }
