@@ -8,7 +8,7 @@ On the remote under settings you'l find it's hostname and IP-address. You can us
 
 ## Credentials
 
-Use the folowing credentials:
+Use the following credentials:
 
 **user:** _root_
 
