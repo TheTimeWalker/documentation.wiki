@@ -1045,7 +1045,7 @@ Command:
         "page_id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9a2d"
     }
 
-`page_id `: is the unique id of the page
+`page_id`: is the unique id of the page
 
 Response on success:
 
