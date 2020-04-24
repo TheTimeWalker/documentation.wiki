@@ -894,7 +894,7 @@ Command:
         "profile_id": 28491
     }
 
-`profile_id `: is the unique id of the profile
+`profile_id`: is the unique id of the profile
 
 Response on success:
 
