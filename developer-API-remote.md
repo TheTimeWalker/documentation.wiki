@@ -891,10 +891,10 @@ Command:
     {
         "id": 22,
         "type": "remove_profile",
-        "id": 28491
+        "profile_id": 28491
     }
 
-`id`: is the unique id of the profile
+`profile_id `: is the unique id of the profile
 
 Response on success:
 
@@ -1042,10 +1042,10 @@ Command:
     {
         "id": 22,
         "type": "remove_page",
-        "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9a2d"
+        "page_id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9a2d"
     }
 
-`id`: is the unique id of the page
+`page_id `: is the unique id of the page
 
 Response on success:
 
@@ -1186,10 +1186,10 @@ Command:
     {
         "id": 22,
         "type": "remove_group",
-        "id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed"
+        "group_id": "ac9aa887-8d66-440d-b6fa-74ac2cbe9aed"
     }
 
-`id`: is the unique id of the group
+`group_id`: is the unique id of the group
 
 Response on success:
 
