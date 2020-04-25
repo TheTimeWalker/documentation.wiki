@@ -137,20 +137,10 @@ Checkout projects:
     git clone https://github.com/YIO-Remote/integration.roon.git
     git clone https://github.com/YIO-Remote/integration.spotify.git
     
-    # switch to development branch
+    # optional: switch to feature branch
     cd $YIO_SRC/remote-os
     git checkout develop
     cd $YIO_SRC/remote-software
-    git checkout develop
-    cd $YIO_SRC/integrations.library
-    git checkout develop
-    cd $YIO_SRC/integration.dock
-    git checkout develop
-    cd $YIO_SRC/integration.home-assistant
-    git checkout develop
-    cd $YIO_SRC/integration.homey
-    git checkout develop
-    cd $YIO_SRC/integration.spotify
     git checkout develop
 
 The folder structure should look like this now:
