@@ -1328,3 +1328,194 @@ Response on failure:
         "success": false,
         "type": "result"
     }
+
+
+# Software update
+## Set auto update
+Command:
+
+    {
+        "id": 22,
+        "type": "set_auto_update",
+        "value": true
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Check for update
+Command:
+
+    {
+        "id": 22,
+        "type": "check_for_update"
+    }
+
+Response on available update:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "response":
+        [
+            {
+                "name": "app",
+                "available": true,
+                "release_name": "v0.3.0 foobar feature",
+                "version": "0.3.0",
+            },
+            {
+                "name": "plugin",
+                "homeassistant":
+                {
+                    "available": true,
+                    "release_name": "v0.3.0 foobar feature",
+                    "version": "0.3.0",
+                },
+                "homey": 
+                {
+                    "available": true,
+                    "release_name": "v0.3.0 foobar feature",
+                    "version": "0.3.0",
+                }
+            },
+            {
+                "name": "os",
+                "available": true,
+                "release_name": "v0.3.0 foobar feature",
+                "version": "0.3.0",
+            },
+            {
+                "name": "dock",
+                "available": true,
+                "release_name": "v0.3.0 foobar feature",
+                "version": "0.3.0",
+            }
+        ]
+    }
+
+Response on no update:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "response":
+        [
+            {
+                "name": "app",
+                "available": false
+            },
+            {
+                "name": "plugin",
+                "homeassistant":
+                {
+                    "available": false
+                },
+                "homey": 
+                {
+                    "available": false
+                }
+            },
+            {
+                "name": "os",
+                "available": false
+            },
+            {
+                "name": "dock",
+                "available": false
+            }
+        ]
+    }
+
+Response on os update required:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "response":
+        [
+            {
+                "name": "app",
+                "available": false,
+                "os_update_required": true
+            }
+        ]
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Download update
+Command:
+
+    {
+        "id": 22,
+        "type": "download_update"
+    }
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
+
+
+## Start update
+Command:
+
+    {
+        "id": 22,
+        "type": "start_update",
+        "value": "app"
+    }
+
+`value`: is the type of update: `app`, `plugin`, `os`, `dock`
+
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result"
+    }
+
+Response on failure:
+
+    {
+        "id": 22,
+        "success": false,
+        "type": "result"
+    }
