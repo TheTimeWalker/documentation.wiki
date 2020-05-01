@@ -1,7 +1,7 @@
 ## YIO Wiki Menu
 
 [Home](home)  
-[Remote](info-remote)  
+[Remote](about-yio-remote)  
 [Dock](info-Dock)  
 [FAQ](FAQ)  
 [Supporters](Project-supporters)
