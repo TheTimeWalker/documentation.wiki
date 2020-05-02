@@ -140,8 +140,6 @@ Checkout projects:
     # optional: switch to feature branch
     cd $YIO_SRC/remote-os
     git checkout develop
-    cd $YIO_SRC/remote-software
-    git checkout develop
 
 The folder structure should look like this now:
 
