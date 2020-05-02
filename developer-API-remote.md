@@ -212,6 +212,37 @@ Setting a new config will reload the UI, but won't add entities or integrations 
 ## Discover integrations on the network
 Scans for all supported integrations.
 
+Command:
+
+    {
+        "id": 22,
+        "type": "discover_integrations"
+    }
+
+It will keep sending results until it has found integrations.
+Response on success:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "discovered_integration":
+            {
+                "friendly_name": "Home Assistant",
+                "type": "homeassistant",
+                "ip": "192.168.200.22:
+            }
+    }
+
+Response when the discovery is done:
+
+    {
+        "id": 22,
+        "success": true,
+        "type": "result",
+        "message": "discovery_done"
+    }
+
 ## Discover one specific integration on the network
 Scans for one specific integration.
 
