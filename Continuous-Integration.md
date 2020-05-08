@@ -25,7 +25,7 @@ A release is automatically created with a GitHub action if a new tag is created.
 
 1. Create a release tag to trigger a release build:
 
-        git tag -a v0.4.0 -m "Milestone x.y release"
+        git tag -a v0.4.0 -m "Release v0.4.0"
         git push origin v0.4.0 
 
 1. Check the Actions tab in the GitHub repository.  
