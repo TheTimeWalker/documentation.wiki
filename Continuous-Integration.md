@@ -14,7 +14,7 @@ A release is automatically created with a GitHub action if a new tag is created.
 - Release tag format: `v<MAJOR>.<MINOR>.<FIX>`  
   Example: `v0.4.1`
 - Only tags starting with `v` are used for an automated release build.
-- Release tags may only be created from the master branch.
+- **Release tags may only be created from the master branch**.
 
 ## Release Example
 
