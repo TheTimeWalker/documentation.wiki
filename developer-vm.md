@@ -210,15 +210,12 @@ Since the [YIO remote-os project](https://github.com/YIO-Remote/remote-os) provi
 
 Notes:
 
-- The most up-to-date version is in the dev branch.  
-  Frequent releases for the master branch are planned for the near future.
 - The `make` command will automatically initialize the buildroot Git submodule (`git submodule init && git submodule update`).
 - See [Setup Buildroot](developer-buildroot) topic for more information about using Buildroot for YIO Remote.
 
 Start toolchain build:
 
     cd $YIO_SRC/remote-os
-    git checkout develop
     make SKIP_BUILD_IMAGE=y
 
 The build will take at least an hour or much longer on a slower system!  
