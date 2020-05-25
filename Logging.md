@@ -21,7 +21,7 @@ When log level of a category is changed the *QLoggingCategory* instance is updat
 * We assume that an integration plugin has its own logging category. Integrations **load** function registers the plugins.
 So **Logger** class can control also the integrations log. Integrations must implement the new **setLogEnabled** function.
 * Log **targets** can be individually enabled, disabled
-    * **debug** : The Qt Creators console 
+    * **console** : The Qt Creators console 
     * **file** : A log file (created every new hour), with purge function
     * **queue** : A queue with defineable maximum size. It is used to send messages to the web_configurator.
 It is better not to send every message individually. The web configurator has to request a package of messages (cyclically) with a specified maximum number of messages, a log level and a list of categories as filter. 
@@ -31,7 +31,7 @@ It is better not to send every message individually. The web configurator has to
     Q_PROPERTY  (int        logLevel            READ logLevel       WRITE setLogLevel)      // default log level
     Q_PROPERTY  (bool       fileEnabled         READ fileEnabled    WRITE setFileEnabled)
     Q_PROPERTY  (bool       queueEnabled        READ queueEnabled   WRITE setQueueEnabled)
-    Q_PROPERTY  (bool       debugEnabled        READ debugEnabled   WRITE setDebugEnabled)
+    Q_PROPERTY  (bool       consoleEnabled      READ consoleEnabled WRITE setConsoleEnabled)
     Q_PROPERTY  (bool       showSourcePos       READ showSourcePos  WRITE setShowSourcePos)
 
     // write log functions intended for QML
@@ -58,11 +58,11 @@ It is better not to send every message individually. The web configurator has to
 
     // path :       directory for log file, if empty no log file
     // logLevel :   default log level, will be overwritten by config setting.log
-    // debug :      output to QtCreator DEBUG
+    // console :    output to QtCreator Console
     // showSource : show qDebug ... source and line, set depending on debug/release build
     // queueSize :  maximum Queue size
     // purgeHours : purge at start
-    explicit Logger (const QString& path, QtMsgType logLevel = QtDebugMsg, bool debug = true, bool showSource = false, int queueSize = 100, int purgeHours = 12, QObject *parent = nullptr);
+    explicit Logger (const QString& path, QtMsgType logLevel = QtDebugMsg, bool console = true, bool showSource = false, int queueSize = 100, int purgeHours = 12, QObject *parent = nullptr);
 
     // for use from C++ to register a logging category
     // used by integrations to register plugin logging
@@ -116,8 +116,8 @@ Initial loglevel of an integration can be configured in config.json :
 All logger functions can be controlled by the YIO API (type is **log**).
 
 Actions :
-* **start**, target : (file|debug|queue), default is queue
-* **stop**,  target : (file|debug|queue), default is queue
+* **start**, target : (file|console|queue), default is queue
+* **stop**,  target : (file|console|queue), default is queue
 * **showsource**
 * **hidesource**
 * **purge**, hours
@@ -166,6 +166,6 @@ sample result :
                 "level":0
         }
       ],
-      "debugEnabled":true,"fileEnabled":true,"fileCount":3, "queueEnabled":true,"showSourcePos":true
+      "consoleEnabled":true,"fileEnabled":true,"fileCount":3, "queueEnabled":true,"showSourcePos":true
       },
     }
