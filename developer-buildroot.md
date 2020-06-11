@@ -4,7 +4,7 @@ The YIO Remote uses a custom Linux OS for the Raspberry Pi Zero board. It is bui
 
 At the moment Buildroot is only working on Linux. Our attempts to get it running on macOS have been unsuccessful and on Windows we don't have any expertise. Please contact us if you have a working solution.
 
-The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/remote-os/tree/develop/docker) for more information.
+The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/remote-os/tree/master/docker) for more information.
 
 This documentation is about installing and using Buildroot on Linux.
 
