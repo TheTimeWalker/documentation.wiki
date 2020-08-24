@@ -4,7 +4,7 @@ The YIO Remote uses a custom Linux OS for the Raspberry Pi Zero board. It is bui
 
 At the moment Buildroot is only working on Linux. Our attempts to get it running on macOS have been unsuccessful and on Windows we don't have any expertise. Please contact us if you have a working solution.
 
-The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/remote-os/tree/master/docker) for more information.
+The easiest way to use Buildroot on any system is with the provided Docker YIO build image. See [Docker Build Image for YIO-Remote](https://github.com/YIO-Remote/docker-build) for more information.
 
 This documentation is about installing and using Buildroot on Linux.
 
@@ -61,7 +61,7 @@ A successful build will end with the following messages:
 At the moment the binaries must be provided manually:
 
 The SD card image build requires at least a YIO remote configuration file in `./rpi0/boot/config.json`. The latest version can be found in the [remote-software](https://github.com/YIO-Remote/remote-software) repository.  
-Furthermore all application binaries and resources have to be put in `./overlay/usr/bin/yio-remote/`. These are the remote-software binary, integration plugins, fonts, icons, images and the web-configurator. See [build script in the Docker image](https://github.com/YIO-Remote/remote-os/tree/develop/docker/yio-image/scripts/yio.sh) for a quick and dirty approach until each component will be properly released.
+Furthermore all application binaries and resources have to be put in `./overlay/usr/bin/yio-remote/`. These are the remote-software binary, integration plugins, fonts, icons, images and the web-configurator. See [build script in the Docker image](https://github.com/YIO-Remote/docker-build/blob/master/docker/scripts/yio.sh) for a quick and dirty approach until each component will be properly released.
 
 Once all resources are in place the build is a simple command:
 
