@@ -4,7 +4,9 @@
 [YIO Remote API](API)  
 [Dock](info-Dock)  
 [FAQ](FAQ)  
-[Supporters](Project-supporters)
+[Supporters](Project-supporters)  
+[Remote Firmware](https://github.com/YIO-Remote/remote-os/releases)  
+[Dock Firmware](https://github.com/YIO-Remote/dock-software/releases)  
 
 ## YIO Social
 
