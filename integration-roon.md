@@ -1,3 +1,10 @@
+❗ **This integration is currently unmaintained** ❗
+
+> The original author left the project and the remaining development team doesn't have a Roon setup.
+We are trying to keep the current plugin running as long as the YIO integration API permits, but things will most likely break in the future. There will be no new features or fixes.
+
+> Please contact us on GitHub, [YIO forum](https://community.yio-remote.com/) or [Discord](http://chat.yio-remote.com/) if you'd like to help out!
+
 This integration hub is intended for control of **ROON servers** with the **YIO remote**. (https://github.com/YIO-Remote).
 It is port of Roonlabs Javascript API (https://github.com/RoonLabs) to Qt/C++. 
 The QtRoon* part is also usable for other Qt/ROON integrations.
