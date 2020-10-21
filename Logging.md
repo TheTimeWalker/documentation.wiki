@@ -4,8 +4,12 @@
 
 The YIO logging features are based on the Qt logging framework and fully supports custom message pattern and logging rules.
 
+Basic logging features can be configured in the YIO `config.json` configuration file. Advanced logging rules are set with Qt's own mechanism through environment variables or configuration files.  
+On the remote, the Qt environment variables can be added to `/etc/profile.d/yio.sh`.
+
+- See [Qt configuring categories](https://doc.qt.io/qt-5/qloggingcategory.html#configuring-categories) for configuration options.
 - See [KDAB's Qt Logging Framework presentation](https://www.kdab.com/wp-content/uploads/stories/slides/Day2/KaiKoehne_Qt%20Logging%20Framework%2016_9_0.pdf) for more detailed information about the Qt logging framework.
-- Implementation class: [Logger.cpp](https://github.com/YIO-Remote/remote-software/blob/master/sources/logging.cpp)
+- YIO app implementation class: [Logger.cpp](https://github.com/YIO-Remote/remote-software/blob/master/sources/logging.cpp)
 
 ## Features
 
@@ -18,7 +22,9 @@ Default log message format if not set:
     %{time yyyy-MM-dd hh:mm:ss:zzz t} %{if-debug}DEBUG%{endif}%{if-info}INFO %{endif}%{if-warning}WARN 
     %{endif}%{if-critical}CRIT %{endif}%{if-fatal}FATAL%{endif} [%{category}]:\t%{message}\t[%{file}:%{line}]
 
-_TODO some examples_
+Examples:
+- Log message only: `%{message}`
+- Log level and message: `%{category} %{message}`
 
 ### Logging Rules
 
@@ -32,7 +38,7 @@ If custom rules are defined in `QT_LOGGING_RULES` the log level in `config.json`
 
 #### YIO Logging Categories
 
-The following categories are being used in the YIO app:
+The following logging categories are defined in the YIO app. For an up-to-date definition please refer to [logging.cpp](https://github.com/YIO-Remote/remote-software/blob/master/sources/logging.cpp). 
 ```
 yio.app
 yio.app.i18n
@@ -123,9 +129,11 @@ Configuration entry in `config.json`: `settings.logging.queueSize: n`
 
 - If queue size `n` is set to 0, the queue target is disabled.
 
-_TODO_
-
 ## YIO API integration
+
+❗️ The log queue and YIO API logging features are a "left over" from the old logger implementation and are not yet fully functional.
+
+> Planned enhancement: log subscription for asynchronous log events.
 
 Logger functions can be controlled by the YIO API (type is `log`).
 
