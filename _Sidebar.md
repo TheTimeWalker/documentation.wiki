@@ -37,7 +37,6 @@ Supported IR Extenders
 
 ## Integrations
 
-[Domoticz](integration-domoticz)  
 [Home Assistant](integration-homeAssistant)  
 [Homey](integration-homey)  
 [openHAB](integration-openHAB)  
