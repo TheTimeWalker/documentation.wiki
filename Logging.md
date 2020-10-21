@@ -26,6 +26,12 @@ Examples:
 - Log message only: `%{message}`
 - Log level and message: `%{category} %{message}`
 
+[Terminal escape sequences](http://misc.flogisoft.com/bash/tip_colors_and_formatting) can be used for the console target. This allows to colourize parts of the message or highlight warnings and errors.
+
+Using escape sequences or special characters like tabs can be tricky to correctly escape in an environment variable. The `echo -e` in single back quotes trick can be used:
+
+    export QT_MESSAGE_PATTERN="`echo -e "%{category}\t%{message}"`"
+
 ### Logging Rules
 
 Logging rules let you enable or disable logging for categories in a flexible way.
@@ -128,6 +134,7 @@ A queue with definable maximum size. It is accessible through the YIO WebSocket 
 Configuration entry in `config.json`: `settings.logging.queueSize: n`
 
 - If queue size `n` is set to 0, the queue target is disabled.
+- If the queue is filled up, the oldest entries are automatically purged when new log messages arrive.
 
 ## YIO API integration
 
