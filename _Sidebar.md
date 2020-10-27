@@ -2,7 +2,7 @@
 
 [Home](home)  
 [YIO Remote API](API)  
-[Dock](info-Dock)  
+[Dock](hardware-dock)  
 [FAQ](FAQ)  
 [Supporters](Project-supporters)  
 [Remote Firmware](https://github.com/YIO-Remote/remote-os/releases)  
