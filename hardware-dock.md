@@ -39,12 +39,14 @@ RAW and Pronto code formats are supported for IR sending.
 Download the firmware from:
 [github.com/YIO-Remote/dock-software/releases](https://github.com/YIO-Remote/dock-software/releases)
 
-Extract the zip file and navigate to the directory. Run the following command:
+You can use [ESPHome-Flasher](https://github.com/esphome/esphome-flasher) to update the firmware via USB or use `curl` to perform an OTA update. Navigate to the extracted zip file and run the following command: 
 
 `curl -F "file=@firmware.bin" http://yio-dock-something.local/update`
 
 Of course **replace** the address with the IP address or hostname of your YIO
 dock.  You will see the dock LED blink during the update process.
+
+❗️ The OTA update method might not work with the Kickstarter units. Please use the USB flash method instead.
 
 It might happen that the dock forgets the WiFi credentials. In this case you
 need to send them over via Bluetooth. The WiFi access point was removed due to
