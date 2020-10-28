@@ -1,5 +1,3 @@
-❗️ This topic is incomplete and is currently being edited to reflect the [Logger rewrite](https://github.com/YIO-Remote/remote-software/pull/512).
-
 # Logging
 
 The YIO logging features are based on the Qt logging framework and fully supports custom message pattern and logging rules.
