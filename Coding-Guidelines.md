@@ -68,12 +68,7 @@ Run validation in the project's root directory:
 
     $ cpplint --filter=-build/include_subdir,-build/c++11 --linelength=120 --root=sources --recursive sources
 
-#### Workarounds for cpplint issues
-
-cpplint is a great tool, but it can't handle combined public/protected/private - signal slots specifiers yet.  
-Workaround: use `// NOLINT`
-
-     public slots:  // NOLINT open issue: https://github.com/cpplint/cpplint/pull/99
+Note: cpplint version 1.5.2 or newer is required, otherwise there will be false positives with Qt signal definitions!
 
 ### Qt Creator
 
