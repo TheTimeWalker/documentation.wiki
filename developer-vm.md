@@ -268,6 +268,8 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 
 Here we have to reference the relocated Buildroot SDK. Replace `/home/yio/projects/yio/yio-remote-toolchain-v1.0.0` with the location where you have extracted the external Buildroot toolchain.
 
+Note: the screen shots still show the old Buildroot output pathes instead of the relocated SDK!
+
 1. Select _Kits_ in the Options dialog list.
 1. Select _Compilers_ tab.
 
