@@ -11,7 +11,7 @@ Content:
   - [Install Ubuntu](#install-ubuntu)
   - [Install Required Software](#install-required-software)
   - [Checkout YIO Remote Project Repositories](#checkout-yio-remote-project-repositories)
-  - [Build Cross Compile Toolchain](#build-cross-compile-toolchain)
+  - [Cross Compile Toolchain for RPi Zero](#cross-compile-toolchain-for-rpi-zero)
   - [Install Qt Runtime and Qt Development Tools](#install-qt-runtime-and-qt-development-tools)
   - [Qt Creator Configuration for Raspberry Pi](#qt-creator-configuration-for-raspberry-pi)
     - [Add Raspberry Pi Qt build](#add-raspberry-pi-qt-build)
@@ -201,30 +201,42 @@ TODO
 
 See [QT Creator IDE Setup: Project Organization and Checkout](developer-qt_ide.md#project-organization-and-checkout).
 
-## Build Cross Compile Toolchain
+## Cross Compile Toolchain for RPi Zero
 
 This step is optional and only required if you want to cross-compile the YIO Remote software for the Raspberry Pi Zero. The crosscompile toolchain is also being used by Qt Creator to build and deploy the YIO Remote software to the RPi Zero device.  
 Without the cross compile toolchain you can still build and run the software on the Ubuntu Linux desktop but not on a Raspberry Pi.
 
-Since the [YIO remote-os project](https://github.com/YIO-Remote/remote-os) provides the cross compile toolchain and also builds the complete SD card image for the RPi Zero device, we need to set the custom parameter `SKIP_BUILD_IMAGE=y`. This will only build the toolchain and exclude the YIO Remote software (chicken-egg issue).
+The toolchain can either be downloaded or compiled from the [remote-os project](https://github.com/YIO-Remote/remote-os).
 
-Notes:
+### Download pre-compiled Toolchain
 
-- The `make` command will automatically initialize the buildroot Git submodule (`git submodule init && git submodule update`).
-- See [Setup Buildroot](developer-buildroot) topic for more information about using Buildroot for YIO Remote.
+See [remote-os releases](https://github.com/YIO-Remote/remote-os/releases) for pre-compiled toolchains.  
+Not every remote-os release requires a new toolchain. Usually, major releases will require a new toolchain (v1.y.z, v2, y.z, etc.), or if the Qt version has been updated or new libraries have been introduced.
+
+### Build Toolchain with Buildroot
 
 Start toolchain build:
 
     cd $YIO_SRC/remote-os
-    make SKIP_BUILD_IMAGE=y
+    make remote-sdk
 
 The build will take at least an hour or much longer on a slower system!  
-A successful build will end with the following messages:
+The SDK will be written to: `./buildroot/output/images/arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz`
 
-    ln -sf rootfs.ext2 /home/yio/projects/yio/remote-os/rpi0/output/images/rootfs.ext4
-    >>>   Executing post-image script /home/yio/projects/yio/remote-os/rpi0/post-image.sh
-    WARN: not building SD card image: disabled with SKIP_BUILD_IMAGE
-    yio@yio-development:~/projects/yio/remote-os$
+See [Buildroot developer topic](developer-buildroot) for more information.
+
+### Install Cross Compile Toolchain
+
+After download or compiling the cross compile toolchain, it needs to be unpacked and relocated to be used with Qt Creator.
+
+Copy the archive to the desired destination folder (for example ~/projects/yio) and then rename and relocate it:
+
+    tar -xf arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz
+    mv arm-buildroot-linux-gnueabihf_sdk-buildroot yio-remote-toolchain-vX.Y.Z
+    cd yio-remote-toolchain-vX.Y.Z
+    ./relocate-sdk.sh
+
+Attention: do not move or rename the toolchain after calling `relocate-sdk.sh`. If you want to move it to another directory, then extract the original archive and execute relocate-sdk.sh again.
 
 ## Install Qt Runtime and Qt Development Tools
 
@@ -247,12 +259,14 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 1. Select _Qt Versions_ tab.
 1. Click _Add..._
 1. Select the qmake executable in the RPi Buildroot build:  
-   `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/qmake`
+   `/home/yio/projects/yio/yio-remote-toolchain-v1.0.0/bin/qmake`
 1. Click _Apply_.
 
 ![RPi Qt build](images/qt/kit-rpi-qt-version.png)
 
 ### Configure Cross-Compilers
+
+Here we have to reference the relocated Buildroot SDK. Replace `/home/yio/projects/yio/yio-remote-toolchain-v1.0.0` with the location where you have extracted the external Buildroot toolchain.
 
 1. Select _Kits_ in the Options dialog list.
 1. Select _Compilers_ tab.
@@ -261,8 +275,8 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 
 1. Define C compiler: click _Add_ and select GCC -> C.
    1. Name: `RPi GCC`
-   2. Compiler path:  
-      `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/arm-buildroot-linux-gnueabihf-gcc`
+   2. Compiler path:   
+      `/home/yio/projects/yio/yio-remote-toolchain-v1.0.0/bin/arm-buildroot-linux-gnueabihf-gcc`
    3. The ABI will be set automatically: arm-linux-generic-elf-32bit.
    4. Click _Apply_.
 
@@ -271,7 +285,7 @@ First we need to add the specific Qt build, cross-compiler and debugger informat
 1. Define C++ compiler: click _Add_ and select GCC -> C++
    1. Name: `RPi g++`
    2. Compiler path:  
-      `/home/yio/projects/yio/remote-os/rpi0/output/host/bin/arm-buildroot-linux-gnueabihf-g++`
+      `/home/yio/projects/yio/yio-remote-toolchain-v1.0.0/bin/arm-buildroot-linux-gnueabihf-g++`
    3. The ABI will be set automatically: arm-linux-generic-elf-32bit.
    4. Click _Apply_.
 
