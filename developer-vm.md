@@ -184,11 +184,13 @@ The installation of the base Linux system is now finished! Next step is to insta
 
         sudo apt install \
             build-essential \
+            dos2unix \
             g++ \
             gdb-multiarch \
             gettext \
             libncurses5-dev \
             libtool \
+            npm \
             patch \
             python \
             texinfo
