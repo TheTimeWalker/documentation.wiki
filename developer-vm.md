@@ -199,7 +199,7 @@ TODO
 
 ## Checkout YIO Remote Project Repositories
 
-See [QT Creator IDE Setup: Project Organization and Checkout](developer-qt_ide.md#project-organization-and-checkout).
+See [QT Creator IDE Setup: Project Organization and Checkout](developer-qt_ide#project-organization-and-checkout).
 
 ## Cross Compile Toolchain for RPi Zero
 
