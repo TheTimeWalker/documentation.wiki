@@ -1,23 +1,27 @@
 # YIO config.json dokumentation
 
 ## About config.json
+
 The config.json file is used by the YIO software to determine the integrations, the look and use of YIO.  
-In this file all data is stored from YIO, so if you like to make a backup of your data, you only need to save this File.  
+All data is stored from YIO in this file. To backup the YIO data, only the config.json file has to be backed up.  
 The following things can be defined in YIOs config file:
-- [Entities](developer-config-json#entities-section)  
-- [Integrations](developer-config-json#integration-section)  
-- [Settings](developer-config-json#settings-section)  
+
+- [Entities](developer-config-json#entities-section)
+- [Integrations](developer-config-json#integration-section)
+- [Settings](developer-config-json#settings-section)
 - [UI_Config](developer-config-json#ui_config-section)
 - [Remote](developer-config-json#remote-section)
 
 ## Entities Section
-At the Entity Section you define what devices will be available at the YIO GUI. YIO is not limiting you to define areas.  
 
-**friendly_name Tag:** is user defined and will be used for display the name of the entity at the YIO UI.  
-**integration Tag:** determine the integration to what the interaction with a device gets forwarded (homeassistant, homey)  
+At the Entity Section you define what devices will be available at the YIO GUI. YIO is not limiting you to define areas.
 
-Following Code will be used to determine an Entity:
-```
+**friendly_name**: Is used for displaying the entity's name at the YIO UI.
+**integration**: Determines the integration used for the entity (e.g. homeassistant, homey, ...)
+
+Following code will be used to determine an entity:
+
+```json
 "entities": {
         "light": [
             {
@@ -78,55 +82,66 @@ Following Code will be used to determine an Entity:
 ```
 
 ## Integration Section
+
 At the Integration Section you define what integration is available for YIO.  
-Following Integrations are actually possible:  
+Following Integrations are actually possible:
 
 [x] Home Assistant
 [x] Homey
 [ ] openHAB
 
-**ip Tag:** needs to point to your integrations server ip and port or to the hostname with port  
-**token Tag:** generate a [Home Assistant Long-lived access token](https://developers.home-assistant.io/docs/en/auth_api.html#long-lived-access-token) and copy it here  
-**friendly_name Tag:** user defined name will be used for display the name of the integration at the YIO UI settings page.  
-**plugin Tag:** select the plugin that is used  
-**type Tag:**  
+- **ip**: IP Address or hostname to connect to the Home Assistant instance
+- **token**: Generate a [Home Assistant Long-lived access token](https://developers.home-assistant.io/docs/en/auth_api.html#long-lived-access-token) and copy it here
+- **ssl**: Uses HTTPS/WSS to connect to Home Assistant
+- **ignoreSsl**: Ignores any SSL errors, necesssary for self-signed certificates
+- **friendly_name**: User defined name will be used for display the name of the integration at the YIO UI settings page.
+- **id**: Unique ID used to identify this specific integration
 
-Following Code will be used to determine an **home assitant** Integration:
+Following Code will be used to determine an **Home Assistant** Integration:
+
+```jsonc
+"integrations": {
+    "homeassistant": {
+        "data": [
+            {
+                "data": {
+                    "ip": "XXX.XXX.XXX.XXX:8123 or example.com",
+                    "token": "Long-lived access token",
+                    "ssl": "true", // (optional)
+                    "ignoreSsl": "true" // (optional)
+                },
+                "friendly_name": "Home Assistant",
+                "id": "homeassistant"
+            }
+        ],
+        "mdns": "_hap._tcp"
+    }
+}
 ```
-"integration": [
-        {
-            "connectionOpen": true,
-            "data": {
-                "ip": "XXX.XXX.XXX.XXX:8123",
-                "token": "Long-lived access token"
-            },
-            "friendly_name": "Home Assistant",
-            "id": 1,
-            "obj": null,
-            "plugin": "homeassistant",
-            "type": "homeassistant"
-        }
-    ],
+
+Following Code will be used to determine an **Homey** Integration:
+
+```json
+"integrations": {
+    "homey": {
+        "data": [
+            {
+                "data": {
+                    "ip": "XXX.XXX.XXX.XXX:8936"
+                },
+                "friendly_name": "Homey Pro",
+                "id": "homey1"
+            }
+        ],
+        "mdns": "_yio2homeyapi._tcp"
+    }
+  }
 ```
-Following Code will be used to determine an **homy** Integration:
-```
-"integration": [
-        {
-            "connectionOpen": true,
-            "data": {
-                "ip": "XXX:XXX:XXX:XXX:8936"
-            },
-            "friendly_name": "Homey",
-            "id": 1,
-            "obj": null,
-            "plugin": "homey",
-            "type": "homey"
-        }
-    ],
-```
+
 ## Settings Section
-At the Settings Section all settings will be saved when changed via the Settings Page.  
-You can also preset the settings here for first bootup.  
+
+At the Settings Section, all settings will be saved when changed via the Settings Page.  
+You can also configure the settings here for first bootup.
 
 **language Tag:** add a predefined language here (needs to be available at YIO, else englisch is used as default)  
 **autobrightness Tag:** set **true** or **false** to enable or disable auto brightness of the display  
@@ -134,11 +149,12 @@ You can also preset the settings here for first bootup.
 **shutdowntime Tag:** time in minutes when the remote shut itself down (value from 0 (endless) to 7200 (8h))  
 **softwareupdate Tag:** set **true** or **false** to enable or disable automatic updates to the software  
 **wifitime Tag:** time in minutes when the remote shuts down the Wi-Fi connection (value 0 (endless) to 60 (1h))  
-**bluetootharea Tag:** set **true** or **false** to enable or disable bluetooth area scanning  
+**bluetootharea Tag:** set **true** or **false** to enable or disable bluetooth area scanning
 
 Following Code will be used to determine settings:
+
 ```
-"settings": 
+"settings":
     {
         "language": "en_US",
         "autobrightness": true,
@@ -151,25 +167,27 @@ Following Code will be used to determine settings:
 ```
 
 ## UI_Config Section
-At the UI_Config Section the complete UI will be defined. YIO will not limit you where you like your devices to be or how many pages you would like to have.  
+
+At the UI_Config Section the complete UI will be defined. YIO will not limit you where you like your devices to be or how many pages you would like to have.
 
 **selected_profile Tag:** here YIO will save what profile was used last, you can determine it here as well  
-**profile Tag:** generate profiles with this tag, each profile hold the *name, pages & favorites* tag  
-    **profile/name Tag:** is user defined and will be used for display the name of the profil at the YIO Profile selector  
-    **profile/pages Tag:** define the order and the show of pages at the YIO UI  
-    **profile/favorites Tag:** define which devices will be displayed at the favorites page for each profile  
-**pages Tag:** basically desing your displayed page here it will hold the *name, image & group* tag  
-    **pages/name Tag:** name of the page that will be displayed in the UI and in the selection menu  
-    **pages/image Tag:** path to image that will be used as headergrapic (images needs to be available, else it will be blank)  
-    **pages/groups Tag:** groups that will be available at the defined page (e.g. grouped lights, grouped media player or mixed)  
-**groups Tag:** will group devices under a header and will hold the *name, switch & entities* tag  
-    **groups/name Tag:** user defined header that will be displayed above each group  
-    **groups/switch Tag:** set **true** or **false** to enable or disable a group switch  
-    **group/entities Tag:** will hold all devices that should be displayed in this group  
+**profile Tag:** generate profiles with this tag, each profile hold the _name, pages & favorites_ tag  
+ **profile/name Tag:** is user defined and will be used for display the name of the profil at the YIO Profile selector  
+ **profile/pages Tag:** define the order and the show of pages at the YIO UI  
+ **profile/favorites Tag:** define which devices will be displayed at the favorites page for each profile  
+**pages Tag:** basically desing your displayed page here it will hold the _name, image & group_ tag  
+ **pages/name Tag:** name of the page that will be displayed in the UI and in the selection menu  
+ **pages/image Tag:** path to image that will be used as headergrapic (images needs to be available, else it will be blank)  
+ **pages/groups Tag:** groups that will be available at the defined page (e.g. grouped lights, grouped media player or mixed)  
+**groups Tag:** will group devices under a header and will hold the _name, switch & entities_ tag  
+ **groups/name Tag:** user defined header that will be displayed above each group  
+ **groups/switch Tag:** set **true** or **false** to enable or disable a group switch  
+ **group/entities Tag:** will hold all devices that should be displayed in this group
 
 Following Code will be used to determine settings:
-```
-"ui_config": 
+
+```json
+"ui_config":
     {
         "darkmode": true,
         "selected_profile": 0,
@@ -218,7 +236,8 @@ Following Code will be used to determine settings:
 ```
 
 ## Remote Section
-At the Remote Section the IR Devices wil be saved. You are able to define the IR Codes that need to be send here, or you can learn these codes via the YIO UI.  
+
+At the Remote Section the IR Devices wil be saved. You are able to define the IR Codes that need to be send here, or you can learn these codes via the YIO UI.
 
 **area Tag:** needs to match a previously defined area (case Senitive)  
 **entity_id Tag:** used to determine the entity id that is connected to this IR code  
@@ -226,10 +245,11 @@ At the Remote Section the IR Devices wil be saved. You are able to define the IR
 **integration Tag:** determine the integration the interaction with this remote will be forwarded to (ir, tcp_ip)  
 **supported_features Tag:** define features that are supported from the device  
 **commands Tag:** define the command that is used to control your device  
-    **commands/button_map Tag:** map software or hardware buttons to this command  
+ **commands/button_map Tag:** map software or hardware buttons to this command
 
 Following Code will be used to determine a IR remote:
-```
+
+```json
 "remote": [
             {
                 "area": "Living Room",
@@ -246,7 +266,7 @@ Following Code will be used to determine a IR remote:
                         "code": "R2,0000,0067,0000,0015,0060,0018,0018,0018,0030,0018,0030,0018,0030,0018,0018,0018,0030,0018,0018,0018,0018,0018,0030,0018,0018,0018,0030,0018,0030,0018,0030,0018,0018,0018,0018,0018,0030,0018,0018,0018,0018,0018,0030,0018,0018,03f6",
                         "button_map": "CHANNEL_UP"
                     }
-                ]    
+                ]
             }
         ]
 ```
